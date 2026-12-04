@@ -123,31 +123,31 @@ export default function Home() {
                   fontVariationSettings: '"opsz" 144, "SOFT" 50',
                 }}
               >
-                Seu site,
+                Clientes te achando
                 <br />
-                <Emph>servido em 7 dias.</Emph>
+                <Emph>no Google em 7 dias.</Emph>
               </h1>
 
               <div className="mt-8 max-w-[48ch]">
                 <Lead>
-                  Do briefing ao domínio, entregue quentinho. Templates a partir
-                  de{' '}
+                  Enquanto a agência leva 3 meses, seu site MarmitaCode vai ao
+                  ar em uma semana — domínio, SSL e suporte no WhatsApp.
+                  Templates a partir de{' '}
                   <strong style={{ color: C.text, fontWeight: 600 }}>R$ 97</strong>{' '}
-                  ou projeto sob medida — pra pequenos negócios que precisam
-                  vender online sem virar refém de agência.
+                  ou projeto sob medida, sem virar refém de ninguém.
                 </Lead>
               </div>
 
               <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                <PrimaryBtn href="/templates">
-                  Ver o cardápio <ArrowRight size={16} />
+                <PrimaryBtn href="/planos">
+                  Quero o meu site <ArrowRight size={16} />
                 </PrimaryBtn>
                 <Link
-                  href="/encomendar/personalizado?tier=personalizado"
+                  href="/templates"
                   className="text-base underline underline-offset-4"
                   style={{ color: C.textMuted, ...serif, fontStyle: 'italic' }}
                 >
-                  …ou peça um prato do zero
+                  …ou primeiro ver o cardápio
                 </Link>
               </div>
 
@@ -189,6 +189,36 @@ export default function Home() {
               <MarmitaIllustration className="w-full h-auto max-w-[480px] mx-auto drop-shadow-[0_30px_60px_rgba(0,0,0,0.5)]" />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* FAIXA DE NUMEROS */}
+      <section
+        className="border-y"
+        style={{ borderColor: C.border, backgroundColor: C.bgElevated }}
+      >
+        <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+          {[
+            ['7 dias', 'do briefing ao site no ar'],
+            ['R$ 97', 'ponto de partida — sem letrinha miúda'],
+            ['< 2h', 'resposta no WhatsApp em dia útil'],
+            ['100%', 'devolvido se não aprovar em 7 dias'],
+          ].map(([n, l]) => (
+            <div key={l}>
+              <div
+                className="text-3xl md:text-4xl leading-none"
+                style={{ ...serif, fontWeight: 500, color: C.accent }}
+              >
+                {n}
+              </div>
+              <div
+                className="mt-3 text-[13px] leading-snug"
+                style={{ ...serif, color: C.textMuted, fontStyle: 'italic' }}
+              >
+                {l}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -606,11 +636,11 @@ export default function Home() {
             O fogão tá aceso. <Emph>Qual é o pedido?</Emph>
           </Display>
           <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <PrimaryBtn href="/templates">
-              Ver o cardápio <ArrowRight size={16} />
+            <PrimaryBtn href="/planos">
+              Quero o meu site <ArrowRight size={16} />
             </PrimaryBtn>
-            <GhostBtn href="/encomendar/personalizado?tier=personalizado">
-              Peça um prato do zero
+            <GhostBtn href="/templates">
+              Ver o cardápio primeiro
             </GhostBtn>
             <span className="text-base italic" style={{ ...serif, color: C.textFaint }}>
               — Fernando, chef da casa.
