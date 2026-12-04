@@ -6,12 +6,20 @@ export const dynamic = 'force-dynamic';
 
 const NAV = [
   { href: '/admin', label: 'Visão geral' },
-  { href: '/admin/templates', label: 'Templates' },
   { href: '/admin/pedidos', label: 'Pedidos' },
+  { href: '/admin/projetos', label: 'Projetos' },
+  { href: '/admin/clientes', label: 'Clientes' },
   { href: '/admin/contratantes', label: 'Contratantes' },
+  { href: '/admin/templates', label: 'Templates' },
+  { href: '/admin/financeiro', label: 'Financeiro' },
+  { href: '/admin/inadimplencia', label: 'Inadimplência' },
+  { href: '/admin/solicitacoes', label: 'Solicitações' },
+  { href: '/admin/relatorios', label: 'Relatórios' },
+  { href: '/admin/auditoria', label: 'Auditoria' },
   { href: '/admin/descontos', label: 'Descontos' },
-  { href: '/admin/vincular', label: 'Vincular órfãos' },
   { href: '/admin/dominio', label: 'Domínio' },
+  { href: '/admin/vincular', label: 'Vincular órfãos' },
+  { href: '/admin/configuracoes', label: 'Configurações' },
 ];
 
 export default async function AdminLayout({
