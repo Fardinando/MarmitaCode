@@ -85,7 +85,7 @@ const FAQ = [
   },
   {
     q: 'E se eu não gostar?',
-    a: 'Garantia de 7 dias. Se não aprovar o site, devolvemos 100% do valor pago. Sem letrinha miúda.',
+    a: 'Garantia de 7 dias. Se não aprovar o site, devolvemos 100% do valor pago.',
   },
   {
     q: 'Por que começar agora?',
@@ -125,7 +125,7 @@ export default function Home() {
               >
                 Clientes te achando
                 <br />
-                <Emph>no Google em 7 dias.</Emph>
+                <Emph>no Google em 7 dias</Emph>
               </h1>
 
               <div className="mt-8 max-w-[48ch]">
@@ -134,7 +134,7 @@ export default function Home() {
                   ar em uma semana — domínio, SSL e suporte no WhatsApp.
                   Templates a partir de{' '}
                   <strong style={{ color: C.text, fontWeight: 600 }}>R$ 97</strong>{' '}
-                  ou projeto sob medida, sem virar refém de ninguém.
+                  ou projeto sob medida.
                 </Lead>
               </div>
 
@@ -200,7 +200,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
           {[
             ['7 dias', 'do briefing ao site no ar'],
-            ['R$ 97', 'ponto de partida — sem letrinha miúda'],
+            ['R$ 97', 'ponto de partida, pagamento único'],
             ['< 2h', 'resposta no WhatsApp em dia útil'],
             ['100%', 'devolvido se não aprovar em 7 dias'],
           ].map(([n, l]) => (
@@ -331,8 +331,7 @@ export default function Home() {
                 Garantia de 7 dias.
               </strong>{' '}
               Se não aprovar o site, devolvemos{' '}
-              <strong style={{ color: C.text, fontWeight: 600 }}>100% do valor pago</strong>. Sem
-              letrinha miúda.
+              <strong style={{ color: C.text, fontWeight: 600 }}>100% do valor pago</strong>.
             </p>
           </div>
 
@@ -510,7 +509,7 @@ export default function Home() {
                 <strong style={{ fontStyle: 'normal', fontVariationSettings: '"WONK" 1' }}>
                   Nota do chef —
                 </strong>{' '}
-                não gostou do prato? Devolvemos o valor em até 7 dias. Sem letrinha miúda, sem conversa pra enrolar.
+                não gostou do prato? Devolvemos o valor em até 7 dias.
               </p>
             </div>
           </div>
