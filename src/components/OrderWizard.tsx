@@ -1,16 +1,11 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, type CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Check, ChevronLeft, ChevronRight, Loader2, User, Info, LogIn } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { isValidEmail, isValidPhoneBR, formatPhoneBR } from '@/lib/validation';
-import {
-  TIER_LABELS,
-  type TemplateTier,
-  type Tier,
-} from '@/lib/types';
+import { TIER_LABELS, type TemplateTier, type Tier } from '@/lib/types';
+import { C, Icon, HeadlineMd, TitleMd, BodyLg, BodyMd, PrimaryBtn, GhostBtn, body, mono } from '@/components/ui';
 
 interface WizardTemplate {
   slug: string;
@@ -28,6 +23,18 @@ interface DiscountResult {
   message?: string;
   error?: string;
 }
+
+const inputStyle: CSSProperties = {
+  backgroundColor: C.surfaceContainerLowest,
+  border: `1px solid ${C.outlineVariant}`,
+  color: C.onSurface,
+  ...body,
+};
+
+const cardStyle: CSSProperties = {
+  backgroundColor: C.surfaceContainerLowest,
+  border: `1px solid ${C.outlineVariant}`,
+};
 
 export function OrderWizard({
   template,
@@ -59,7 +66,6 @@ export function OrderWizard({
   const [checkingDiscount, setCheckingDiscount] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
 
-  // Fallback: se o tier atual não existe no template, cai no primeiro disponível.
   const selectedTierRow = useMemo(() => {
     const match = template.tiers.find((t) => t.tier === tier);
     if (match) return match;
@@ -68,8 +74,6 @@ export function OrderWizard({
 
   const setupPrice = selectedTierRow ? Number(selectedTierRow.setup_price) : 0;
   const baseMonthly = selectedTierRow ? Number(selectedTierRow.monthly_price) : 0;
-
-  // Mensalidade sempre a base — extras serão escolhidos no briefing pós-pagamento.
   const finalMonthly = baseMonthly;
   const discountValue = discountResult?.valid ? (discountResult.discountAmount ?? 0) : 0;
   const totalNow = Math.max(0, setupPrice - discountValue);
@@ -124,7 +128,6 @@ export function OrderWizard({
         body: JSON.stringify({
           templateSlug: isCustom ? null : template.slug,
           tier,
-          // Briefing vazio — todas as info detalhadas vêm pós-pagamento.
           briefing: {},
           contact: { name, email, phone, company },
           wantsDomain: null,
@@ -151,38 +154,48 @@ export function OrderWizard({
   return (
     <div className="max-w-3xl mx-auto">
       {/* Progress */}
-      <div className="flex items-center gap-2 mb-12">
-        {steps.map((s, i) => (
-          <React.Fragment key={s}>
-            <div className="flex items-center gap-2">
-              <div
-                className={cn(
-                  'w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-black shrink-0',
-                  i < step ? 'bg-[#FF8C00] text-black' : i === step ? 'bg-[#FF8C00] text-black' : 'bg-white/10 text-white/40'
-                )}
-              >
-                {i < step ? <Check size={14} /> : i + 1}
+      <div className="flex items-center gap-2 mb-10">
+        {steps.map((s, i) => {
+          const active = i === step;
+          const done = i < step;
+          const circleBg = done || active ? C.primary : C.surfaceContainerLow;
+          const circleFg = done || active ? C.onPrimary : C.onSurfaceVariant;
+          return (
+            <React.Fragment key={s}>
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-[13px] shrink-0"
+                  style={{ backgroundColor: circleBg, color: circleFg, ...mono, fontWeight: 600 }}
+                >
+                  {done ? <Icon name="check" style={{ fontSize: 16 }} /> : i + 1}
+                </div>
+                <span
+                  className="text-[12px] font-semibold hidden md:block"
+                  style={{ color: active ? C.onSurface : C.onSurfaceVariant, ...body }}
+                >
+                  {s}
+                </span>
               </div>
-              <span className={cn('text-[10px] font-black uppercase tracking-widest hidden md:block', i === step ? 'text-white' : 'text-white/30')}>
-                {s}
-              </span>
-            </div>
-            {i < steps.length - 1 && <div className="flex-1 h-[1px] bg-white/10" />}
-          </React.Fragment>
-        ))}
+              {i < steps.length - 1 && (
+                <div className="flex-1 h-[1px]" style={{ backgroundColor: C.outlineVariant }} />
+              )}
+            </React.Fragment>
+          );
+        })}
       </div>
 
-      {/* Aviso do fluxo */}
-      <div className="mb-6 p-4 rounded-2xl bg-blue-500/5 border border-blue-500/20 text-xs text-white/70 flex items-start gap-3">
-        <Info size={16} className="text-blue-400 shrink-0 mt-0.5" />
-        <div>
-          <b className="text-white">Como funciona:</b> você escolhe o plano, paga, cria sua conta,
-          preenche o briefing completo e recebe seu site pronto.
-        </div>
+      <div
+        className="mb-6 p-4 rounded-[14px] flex items-start gap-3"
+        style={{ backgroundColor: C.infoContainer, border: `1px solid ${C.info}` }}
+      >
+        <Icon name="info" style={{ fontSize: 18, color: C.info, marginTop: 2 }} />
+        <BodyMd style={{ color: C.onInfoContainer }}>
+          <b style={{ color: C.onSurface }}>Como funciona:</b> você escolhe o plano, paga, cria
+          sua conta, preenche o briefing completo e recebe seu site pronto.
+        </BodyMd>
       </div>
 
-      <div className="p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] bg-white/[0.02] border border-white/5">
-        {/* Honeypot */}
+      <div className="p-6 md:p-10 rounded-[20px]" style={cardStyle}>
         <input
           type="text"
           name="website"
@@ -197,94 +210,156 @@ export function OrderWizard({
         {/* STEP 0: PLANO */}
         {step === 0 && (
           <div>
-            <h2 className="text-3xl font-black italic uppercase tracking-tighter mb-2">Escolha o plano</h2>
-            <p className="text-white/40 text-xs font-bold uppercase tracking-widest mb-8">
+            <HeadlineMd className="mb-2" style={{ color: C.onSurface }}>
+              Escolha o plano
+            </HeadlineMd>
+            <BodyMd className="mb-8">
               Setup único + mensalidade de R$ 47,90
-            </p>
-            <div className="space-y-4">
-              {template.tiers.map((t) => (
-                <button
-                  key={t.id}
-                  onClick={() => setTier(t.tier)}
-                  className={cn(
-                    'w-full text-left p-6 rounded-3xl border transition-all',
-                    tier === t.tier ? 'border-[#FF8C00] bg-[#FF8C00]/10' : 'border-white/5 bg-white/[0.02] hover:border-white/20'
-                  )}
-                >
-                  <div className="flex justify-between items-center gap-2 flex-wrap">
-                    <span className="font-black uppercase text-sm">{TIER_LABELS[t.tier]}</span>
-                    <span className="text-[#FF8C00] font-black">
-                      R${Number(t.setup_price).toFixed(0)}{' '}
-                      <span className="text-white/30 text-xs">+ R${Number(t.monthly_price).toFixed(2).replace('.', ',')}/mês</span>
-                    </span>
-                  </div>
-                </button>
-              ))}
+            </BodyMd>
+            <div className="space-y-3">
+              {template.tiers.map((t) => {
+                const selected = tier === t.tier;
+                return (
+                  <button
+                    key={t.id}
+                    onClick={() => setTier(t.tier)}
+                    className="w-full text-left p-5 rounded-[14px] transition-colors"
+                    style={{
+                      backgroundColor: selected ? C.primaryContainer : C.surfaceContainerLow,
+                      border: `${selected ? 2 : 1}px solid ${selected ? C.primary : C.outlineVariant}`,
+                    }}
+                  >
+                    <div className="flex justify-between items-center gap-3 flex-wrap">
+                      <span
+                        className="text-[15px] font-semibold"
+                        style={{ color: C.onSurface, ...body }}
+                      >
+                        {TIER_LABELS[t.tier]}
+                      </span>
+                      <span className="text-[15px]" style={{ color: C.primary, ...mono, fontWeight: 600 }}>
+                        R$ {Number(t.setup_price).toFixed(0)}{' '}
+                        <span style={{ color: C.onSurfaceVariant, fontWeight: 400 }}>
+                          + R$ {Number(t.monthly_price).toFixed(2).replace('.', ',')}/mês
+                        </span>
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
 
         {/* STEP 1: DADOS */}
         {step === 1 && (
-          <div className="space-y-6">
-            <h2 className="text-3xl font-black italic uppercase tracking-tighter mb-2 flex items-center gap-3">
-              <User size={28} className="text-[#FF8C00]" /> Seus dados
-            </h2>
+          <div className="space-y-5">
+            <HeadlineMd className="mb-2 flex items-center gap-3" style={{ color: C.onSurface }}>
+              <Icon name="person" style={{ fontSize: 26, color: C.primary }} /> Seus dados
+            </HeadlineMd>
             {!isLoggedIn && (
-              <div className="p-4 rounded-2xl bg-[#FF8C00]/5 border border-[#FF8C00]/20 text-xs text-white/70 flex items-center gap-3">
-                <LogIn size={14} className="text-[#FF8C00]" />
-                <span>
+              <div
+                className="p-4 rounded-[14px] flex items-center gap-3"
+                style={{ backgroundColor: C.primaryContainer, border: `1px solid ${C.primary}` }}
+              >
+                <Icon name="login" style={{ fontSize: 18, color: C.primary }} />
+                <BodyMd style={{ color: C.onSurface }}>
                   Já tem conta?{' '}
                   <Link
                     href={`/login?next=${encodeURIComponent('/encomendar/' + template.slug)}`}
-                    className="text-[#FF8C00] font-bold underline"
+                    className="underline"
+                    style={{ color: C.primary, fontWeight: 600 }}
                   >
                     Faça login
                   </Link>{' '}
                   — se não, você cria depois do pagamento com esse mesmo e-mail.
-                </span>
+                </BodyMd>
               </div>
             )}
-            <Field label="Nome completo" value={name} onChange={setName} placeholder="Seu nome"
-              error={name.length > 0 && !nameValid ? 'Informe um nome válido.' : undefined} />
-            <Field label="E-mail" value={email} onChange={setEmail} type="email" placeholder="voce@email.com"
-              error={email.length > 0 && !emailValid ? 'E-mail inválido.' : undefined} />
-            <Field label="Telefone / WhatsApp" value={phone} onChange={(v) => setPhone(formatPhoneBR(v))}
-              type="tel" placeholder="(83) 99999-9999"
-              error={phone.length > 0 && !phoneValid ? 'Telefone inválido.' : undefined} />
+            <Field
+              label="Nome completo"
+              value={name}
+              onChange={setName}
+              placeholder="Seu nome"
+              error={name.length > 0 && !nameValid ? 'Informe um nome válido.' : undefined}
+            />
+            <Field
+              label="E-mail"
+              value={email}
+              onChange={setEmail}
+              type="email"
+              placeholder="voce@email.com"
+              error={email.length > 0 && !emailValid ? 'E-mail inválido.' : undefined}
+            />
+            <Field
+              label="Telefone / WhatsApp"
+              value={phone}
+              onChange={(v) => setPhone(formatPhoneBR(v))}
+              type="tel"
+              placeholder="(83) 99999-9999"
+              error={phone.length > 0 && !phoneValid ? 'Telefone inválido.' : undefined}
+            />
             <Field label="Empresa" value={company} onChange={setCompany} placeholder="Opcional" />
           </div>
         )}
 
-        {/* STEP 2: TERMOS (reduzidos) */}
+        {/* STEP 2: TERMOS */}
         {step === 2 && (
           <div>
-            <h2 className="text-3xl font-black italic uppercase tracking-tighter mb-8">Antes de pagar</h2>
+            <HeadlineMd className="mb-6" style={{ color: C.onSurface }}>
+              Antes de pagar
+            </HeadlineMd>
 
-            <div className="space-y-4 text-xs text-white/70 leading-relaxed mb-8">
+            <div className="space-y-3 mb-6">
               <TermItem title="O que acontece agora">
-                Você <b className="text-white">paga</b> o setup e, logo após o pagamento confirmado,
-                <b className="text-white"> cria sua conta</b> com uma senha. Em seguida vai pro{' '}
-                <b className="text-white">briefing completo</b> onde detalha tudo que seu site precisa ter
-                — incluindo domínio próprio, funcionalidades extras, imagens, textos e visual.
+                Você <b style={{ color: C.onSurface }}>paga</b> o setup e, logo após o pagamento
+                confirmado, <b style={{ color: C.onSurface }}>cria sua conta</b> com uma senha.
+                Em seguida vai pro <b style={{ color: C.onSurface }}>briefing completo</b> onde
+                detalha tudo que seu site precisa ter — incluindo domínio próprio, funcionalidades
+                extras, imagens, textos e visual.
               </TermItem>
               <TermItem title="Setup e mensalidade">
-                O <b className="text-white">setup</b> é cobrado agora, uma única vez. A{' '}
-                <b className="text-white">mensalidade de R$ {finalMonthly.toFixed(2).replace('.', ',')}</b>{' '}
-                começa 30 dias após a publicação do site e cobre a hospedagem básica, pequenos ajustes
-                e manutenção. Funcionalidades extras (banco de dados, hospedagem de vídeos, integrações
-                pagas) aumentam o valor mensal e serão escolhidas no briefing.
+                O <b style={{ color: C.onSurface }}>setup</b> é cobrado agora, uma única vez. A{' '}
+                <b style={{ color: C.onSurface }}>
+                  mensalidade de R$ {finalMonthly.toFixed(2).replace('.', ',')}
+                </b>{' '}
+                começa 30 dias após a publicação do site e cobre a hospedagem básica, pequenos
+                ajustes e manutenção. Funcionalidades extras aumentam o valor mensal e serão
+                escolhidas no briefing.
               </TermItem>
             </div>
 
-            <label className="flex items-start gap-3 p-5 rounded-2xl bg-white/5 border border-white/10 cursor-pointer">
-              <input type="checkbox" checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)}
-                className="w-5 h-5 mt-0.5 accent-[#FF8C00] shrink-0" />
-              <span className="text-xs text-white/80 leading-relaxed">
+            <label
+              className="flex items-start gap-3 p-4 rounded-[14px] cursor-pointer"
+              style={{ backgroundColor: C.surfaceContainerLow, border: `1px solid ${C.outlineVariant}` }}
+            >
+              <input
+                type="checkbox"
+                checked={acceptedTerms}
+                onChange={(e) => setAcceptedTerms(e.target.checked)}
+                className="w-5 h-5 mt-0.5 shrink-0"
+                style={{ accentColor: C.primary }}
+              />
+              <BodyMd style={{ color: C.onSurface }}>
                 Eu li e concordo com os termos acima, com os{' '}
-                <Link href="/termos" target="_blank" className="text-[#FF8C00] underline">Termos de Uso</Link>{' '}
-                e a <Link href="/privacidade" target="_blank" className="text-[#FF8C00] underline">Política de Privacidade</Link>.
-              </span>
+                <Link
+                  href="/termos"
+                  target="_blank"
+                  className="underline"
+                  style={{ color: C.primary, fontWeight: 600 }}
+                >
+                  Termos de Uso
+                </Link>{' '}
+                e a{' '}
+                <Link
+                  href="/privacidade"
+                  target="_blank"
+                  className="underline"
+                  style={{ color: C.primary, fontWeight: 600 }}
+                >
+                  Política de Privacidade
+                </Link>
+                .
+              </BodyMd>
             </label>
           </div>
         )}
@@ -292,47 +367,76 @@ export function OrderWizard({
         {/* STEP 3: PAGAR */}
         {step === 3 && (
           <div>
-            <h2 className="text-3xl font-black italic uppercase tracking-tighter mb-8">Revisão & pagamento</h2>
+            <HeadlineMd className="mb-6" style={{ color: C.onSurface }}>
+              Revisão & pagamento
+            </HeadlineMd>
 
-            <div className="space-y-3 text-sm mb-6">
+            <div className="space-y-2 mb-5">
               <Row label="Template" value={template?.name ?? '100% Personalizado'} />
               <Row label="Plano" value={TIER_LABELS[tier]} />
             </div>
 
-            <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/5 mb-6 space-y-3">
+            <div
+              className="p-5 rounded-[14px] mb-5 space-y-3"
+              style={{ backgroundColor: C.surfaceContainerLow, border: `1px solid ${C.outlineVariant}` }}
+            >
               <div className="flex justify-between items-baseline">
-                <span className="text-white/60 text-sm font-bold">Setup (pago agora)</span>
-                <span className="text-xl font-black text-white">R$ {setupPrice.toFixed(2).replace('.', ',')}</span>
+                <BodyMd style={{ color: C.onSurfaceVariant, fontWeight: 500 }}>
+                  Setup (pago agora)
+                </BodyMd>
+                <span className="text-[18px]" style={{ color: C.onSurface, ...mono, fontWeight: 600 }}>
+                  R$ {setupPrice.toFixed(2).replace('.', ',')}
+                </span>
               </div>
-              <div className="pt-3 border-t border-white/5 flex justify-between items-baseline">
-                <span className="text-white font-black text-sm uppercase tracking-widest">Mensalidade</span>
-                <span className="text-2xl font-black text-[#FF8C00]">
+              <div
+                className="pt-3 flex justify-between items-baseline"
+                style={{ borderTop: `1px solid ${C.outlineVariant}` }}
+              >
+                <TitleMd style={{ color: C.onSurface }}>Mensalidade</TitleMd>
+                <span className="text-[22px]" style={{ color: C.primary, ...mono, fontWeight: 600 }}>
                   R$ {finalMonthly.toFixed(2).replace('.', ',')}
-                  <span className="text-xs text-white/40 ml-1 font-normal">/mês (a partir de 30 dias)</span>
+                  <span
+                    className="text-[11px] ml-1"
+                    style={{ color: C.onSurfaceVariant, fontWeight: 400, ...body }}
+                  >
+                    /mês (a partir de 30 dias)
+                  </span>
                 </span>
               </div>
             </div>
 
-            {/* Cupom de desconto */}
-            <div className="mb-6">
-              <span className="block text-[10px] font-black uppercase tracking-widest text-white/40 mb-2">
+            {/* Cupom */}
+            <div className="mb-5">
+              <span
+                className="block text-[12px] font-semibold uppercase tracking-[0.2px] mb-2"
+                style={{ color: C.onSurfaceVariant, ...body }}
+              >
                 Tem um cupom de desconto?
               </span>
               {discountResult?.valid ? (
-                <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-3 flex-wrap">
+                <div
+                  className="p-4 rounded-[14px] flex items-center justify-between gap-3 flex-wrap"
+                  style={{ backgroundColor: C.successContainer, border: `1px solid ${C.success}` }}
+                >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-emerald-500/20 flex items-center justify-center">
-                      <Check size={16} className="text-emerald-400" />
+                    <div
+                      className="w-9 h-9 rounded-full flex items-center justify-center"
+                      style={{ backgroundColor: C.success, color: '#fff' }}
+                    >
+                      <Icon name="check" style={{ fontSize: 18 }} />
                     </div>
                     <div>
-                      <div className="font-black text-sm text-emerald-300">{discountResult.code}</div>
-                      <div className="text-xs text-emerald-400/80">{discountResult.message}</div>
+                      <div className="text-[14px]" style={{ color: C.onSurface, ...mono, fontWeight: 600 }}>
+                        {discountResult.code}
+                      </div>
+                      <BodyMd style={{ color: C.onSuccessContainer }}>{discountResult.message}</BodyMd>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={removeDiscount}
-                    className="text-xs font-bold text-emerald-300/70 hover:text-emerald-300 underline"
+                    className="text-[12px] font-semibold underline"
+                    style={{ color: C.onSuccessContainer, ...body }}
                   >
                     Remover
                   </button>
@@ -349,79 +453,111 @@ export function OrderWizard({
                       placeholder="BLACKFRIDAY25"
                       maxLength={40}
                       autoComplete="off"
-                      className="flex-1 px-5 py-4 bg-white/5 border border-white/10 rounded-2xl text-sm font-black uppercase tracking-wide outline-none focus:border-[#FF8C00]/50"
+                      className="flex-1 px-4 py-3 rounded-[10px] text-[14px] outline-none uppercase"
+                      style={{ ...inputStyle, ...mono, fontWeight: 600 }}
                     />
                     <button
                       type="button"
                       onClick={applyDiscount}
                       disabled={checkingDiscount || !discountCode.trim()}
-                      className="shrink-0 px-6 py-4 rounded-2xl bg-[#FF8C00] text-black text-xs font-black uppercase tracking-widest hover:bg-[#FFD700] disabled:opacity-30 flex items-center gap-2"
+                      className="shrink-0 px-5 rounded-[10px] text-[13px] font-semibold disabled:opacity-40 flex items-center gap-2"
+                      style={{ backgroundColor: C.primary, color: C.onPrimary, ...body }}
                     >
-                      {checkingDiscount ? <Loader2 size={14} className="animate-spin" /> : null}
-                      {checkingDiscount ? 'Checando...' : 'Aplicar'}
+                      {checkingDiscount ? (
+                        <Icon name="progress_activity" style={{ fontSize: 16 }} />
+                      ) : null}
+                      {checkingDiscount ? 'Checando…' : 'Aplicar'}
                     </button>
                   </div>
                   {discountResult && !discountResult.valid && discountResult.error && (
-                    <div className="mt-3 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold">
-                      {discountResult.error}
+                    <div
+                      className="mt-3 p-3 rounded-[10px]"
+                      style={{ backgroundColor: C.errorContainer, border: `1px solid ${C.error}` }}
+                    >
+                      <BodyMd style={{ color: C.onErrorContainer, fontWeight: 500 }}>
+                        {discountResult.error}
+                      </BodyMd>
                     </div>
                   )}
                 </>
               )}
             </div>
 
-            <div className="p-6 rounded-3xl bg-[#FF8C00]/10 border border-[#FF8C00]/20 mb-4">
+            {/* Total */}
+            <div
+              className="p-5 rounded-[14px] mb-4"
+              style={{ backgroundColor: C.primaryContainer, border: `1px solid ${C.primary}` }}
+            >
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
                 <div>
-                  <span className="block text-[10px] font-black uppercase tracking-widest text-[#FF8C00] mb-1">
+                  <span
+                    className="block text-[11px] font-semibold uppercase tracking-[0.2px] mb-1"
+                    style={{ color: C.primary, ...body }}
+                  >
                     A pagar agora{paymentMode === 'mock' ? ' (mock)' : ''}
                   </span>
-                  <span className="text-white/50 text-xs">Setup único · depois: criar conta e briefing</span>
+                  <BodyMd>Setup único · depois: criar conta e briefing</BodyMd>
                   {discountResult?.valid && discountValue > 0 && (
-                    <div className="text-emerald-400 text-xs font-bold mt-1">
+                    <BodyMd style={{ color: C.success, fontWeight: 600, marginTop: 4 }}>
                       Desconto: − R$ {discountValue.toFixed(2).replace('.', ',')}
-                    </div>
+                    </BodyMd>
                   )}
                 </div>
                 <div className="text-right">
                   {discountResult?.valid && discountValue > 0 && (
-                    <div className="text-white/40 text-sm line-through">
+                    <div
+                      className="text-[13px] line-through"
+                      style={{ color: C.onSurfaceVariant, ...mono }}
+                    >
                       R$ {setupPrice.toFixed(2).replace('.', ',')}
                     </div>
                   )}
-                  <span className="text-4xl font-black text-[#FF8C00]">R$ {totalNow.toFixed(2).replace('.', ',')}</span>
+                  <span className="text-[34px]" style={{ color: C.primary, ...mono, fontWeight: 700 }}>
+                    R$ {totalNow.toFixed(2).replace('.', ',')}
+                  </span>
                 </div>
               </div>
             </div>
 
             {error && (
-              <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold">
-                {error}
+              <div
+                className="mb-5 p-4 rounded-[10px]"
+                style={{ backgroundColor: C.errorContainer, border: `1px solid ${C.error}` }}
+              >
+                <BodyMd style={{ color: C.onErrorContainer, fontWeight: 600 }}>{error}</BodyMd>
               </div>
             )}
 
-            <button onClick={submit} disabled={saving}
-              className="w-full py-6 bg-white text-black font-black text-xs uppercase tracking-widest rounded-3xl hover:bg-[#FF8C00] transition-all disabled:opacity-50 flex items-center justify-center gap-3">
-              {saving ? <Loader2 className="animate-spin" size={18} /> : <Check size={18} />}
+            <PrimaryBtn onClick={submit} disabled={saving} className="w-full justify-center">
+              {saving ? (
+                <Icon name="progress_activity" style={{ fontSize: 18 }} />
+              ) : (
+                <Icon name="check" style={{ fontSize: 18 }} />
+              )}
               {saving
-                ? 'Processando...'
+                ? 'Processando…'
                 : paymentMode === 'mercadopago'
-                ? 'Pagar com Mercado Pago'
-                : 'Pagar (mock) e ir pra conta'}
-            </button>
+                  ? 'Pagar com Mercado Pago'
+                  : 'Pagar (mock) e ir pra conta'}
+            </PrimaryBtn>
           </div>
         )}
 
-        <div className="flex justify-between mt-10">
-          <button onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}
-            className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-white/40 hover:text-white disabled:opacity-0">
-            <ChevronLeft size={16} /> Voltar
-          </button>
+        <div className="flex justify-between mt-8 items-center">
+          <GhostBtn
+            onClick={() => setStep((s) => Math.max(0, s - 1))}
+            disabled={step === 0}
+            className={step === 0 ? 'invisible' : ''}
+          >
+            <Icon name="chevron_left" style={{ fontSize: 18 }} /> Voltar
+          </GhostBtn>
           {step < steps.length - 1 && (
-            <button onClick={() => canAdvance() && setStep((s) => s + 1)} disabled={!canAdvance()}
-              className="flex items-center gap-2 px-8 py-4 rounded-full bg-[#FF8C00] text-black text-[11px] font-black uppercase tracking-widest disabled:opacity-30">
-              Continuar <ChevronRight size={16} />
-            </button>
+            <PrimaryBtn
+              onClick={() => canAdvance() && setStep((s) => s + 1)}
+              disabled={!canAdvance()}
+            >
+              Continuar <Icon name="chevron_right" style={{ fontSize: 18 }} />
+            </PrimaryBtn>
           )}
         </div>
       </div>
@@ -429,38 +565,77 @@ export function OrderWizard({
   );
 }
 
-function Field({ label, value, onChange, placeholder, type, error }: {
-  label: string; value: string; onChange: (v: string) => void;
-  placeholder?: string; type?: string; error?: string;
+function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+  type,
+  error,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  type?: string;
+  error?: string;
 }) {
   return (
     <label className="block">
-      <span className="block text-[10px] font-black uppercase tracking-widest text-white/40 mb-2">{label}</span>
-      <input type={type ?? 'text'} value={value} onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder} aria-invalid={!!error}
+      <span
+        className="block text-[12px] font-semibold uppercase tracking-[0.2px] mb-2"
+        style={{ color: C.onSurfaceVariant, ...body }}
+      >
+        {label}
+      </span>
+      <input
+        type={type ?? 'text'}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        aria-invalid={!!error}
         maxLength={200}
         autoComplete={type === 'email' ? 'email' : type === 'tel' ? 'tel' : 'off'}
-        className={cn('w-full px-5 py-4 bg-white/5 border rounded-2xl text-sm outline-none transition-colors',
-          error ? 'border-red-500/50 focus:border-red-500' : 'border-white/10 focus:border-[#FF8C00]/50')} />
-      {error && <span className="block mt-2 text-[10px] font-bold text-red-400">{error}</span>}
+        className="w-full px-4 py-3 rounded-[10px] text-[14px] outline-none"
+        style={{
+          ...inputStyle,
+          borderColor: error ? C.error : C.outlineVariant,
+        }}
+      />
+      {error && (
+        <span
+          className="block mt-2 text-[12px] font-semibold"
+          style={{ color: C.error, ...body }}
+        >
+          {error}
+        </span>
+      )}
     </label>
   );
 }
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-3 py-2 border-b border-white/5">
-      <span className="text-white/40 font-bold shrink-0">{label}</span>
-      <span className="font-black text-right">{value}</span>
+    <div
+      className="flex justify-between gap-3 py-2"
+      style={{ borderBottom: `1px solid ${C.outlineVariant}` }}
+    >
+      <BodyMd style={{ color: C.onSurfaceVariant, fontWeight: 500 }}>{label}</BodyMd>
+      <BodyLg style={{ color: C.onSurface, fontWeight: 600, textAlign: 'right' }}>{value}</BodyLg>
     </div>
   );
 }
 
 function TermItem({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5">
-      <h4 className="text-sm font-black uppercase tracking-wide text-white mb-2">{title}</h4>
-      <p className="text-white/60">{children}</p>
+    <div
+      className="p-4 rounded-[14px]"
+      style={{ backgroundColor: C.surfaceContainerLow, border: `1px solid ${C.outlineVariant}` }}
+    >
+      <TitleMd className="mb-2 !text-[15px]" style={{ color: C.onSurface }}>
+        {title}
+      </TitleMd>
+      <BodyMd>{children}</BodyMd>
     </div>
   );
 }

@@ -153,66 +153,68 @@ export function Section({
 /* ──────────────────────────────────────────────────────────────
    Tipografia
    ────────────────────────────────────────────────────────────── */
-export function Display({ children, className = '' }: { children: ReactNode; className?: string; size?: 'md' | 'lg' | 'xl' }) {
+type TextProps = { children: ReactNode; className?: string; style?: CSSProperties; size?: 'md' | 'lg' | 'xl' };
+
+export function Display({ children, className = '', style }: TextProps) {
   return (
     <h1
       className={`text-[32px] leading-[38px] md:text-[48px] md:leading-[56px] text-balance ${className}`}
-      style={{ ...display, color: 'inherit' }}
+      style={{ ...display, color: 'inherit', ...style }}
     >
       {children}
     </h1>
   );
 }
 
-export function HeadlineLg({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function HeadlineLg({ children, className = '', style }: TextProps) {
   return (
     <h2
       className={`text-[24px] leading-[30px] md:text-[30px] md:leading-[36px] ${className}`}
-      style={{ ...display, color: C.onSurface }}
+      style={{ ...display, color: C.onSurface, ...style }}
     >
       {children}
     </h2>
   );
 }
 
-export function HeadlineMd({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function HeadlineMd({ children, className = '', style }: TextProps) {
   return (
     <h3
       className={`text-[20px] leading-[26px] md:text-[24px] md:leading-[30px] ${className}`}
-      style={{ ...display, color: 'inherit' }}
+      style={{ ...display, color: 'inherit', ...style }}
     >
       {children}
     </h3>
   );
 }
 
-export function TitleMd({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function TitleMd({ children, className = '', style }: TextProps) {
   return (
     <h4
       className={`text-[16px] leading-[22px] font-semibold ${className}`}
-      style={{ ...body, color: 'inherit' }}
+      style={{ ...body, color: 'inherit', ...style }}
     >
       {children}
     </h4>
   );
 }
 
-export function BodyLg({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function BodyLg({ children, className = '', style }: TextProps) {
   return (
     <p
       className={`text-[16px] leading-[26px] ${className}`}
-      style={{ ...body, color: C.onSurfaceVariant }}
+      style={{ ...body, color: C.onSurfaceVariant, ...style }}
     >
       {children}
     </p>
   );
 }
 
-export function BodyMd({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function BodyMd({ children, className = '', style }: TextProps) {
   return (
     <p
       className={`text-[14px] leading-[22px] ${className}`}
-      style={{ ...body, color: C.onSurfaceVariant }}
+      style={{ ...body, color: C.onSurfaceVariant, ...style }}
     >
       {children}
     </p>
@@ -267,12 +269,16 @@ export function PrimaryBtn({
   icon,
   onClick,
   type,
+  disabled,
+  className = '',
 }: {
   href?: string;
   children: ReactNode;
   icon?: string;
   onClick?: () => void;
   type?: 'button' | 'submit';
+  disabled?: boolean;
+  className?: string;
 }) {
   const inner = (
     <>
@@ -286,10 +292,10 @@ export function PrimaryBtn({
     backgroundColor: C.primary,
     color: C.onPrimary,
     boxShadow: '0 1px 2px rgba(11,12,14,0.06)',
+    opacity: disabled ? 0.5 : 1,
   };
-  const cls =
-    'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] transition-colors duration-[120ms] hover:brightness-110';
-  if (href) {
+  const cls = `inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] transition-colors duration-[120ms] hover:brightness-110 disabled:cursor-not-allowed ${className}`;
+  if (href && !disabled) {
     return (
       <Link href={href} className={cls} style={style}>
         {inner}
@@ -297,7 +303,13 @@ export function PrimaryBtn({
     );
   }
   return (
-    <button type={type ?? 'button'} onClick={onClick} className={cls} style={style}>
+    <button
+      type={type ?? 'button'}
+      onClick={onClick}
+      disabled={disabled}
+      className={cls}
+      style={style}
+    >
       {inner}
     </button>
   );
@@ -334,25 +346,40 @@ export function GhostBtn({
   href,
   children,
   invert = false,
+  onClick,
+  disabled,
+  className = '',
 }: {
-  href: string;
+  href?: string;
   children: ReactNode;
   invert?: boolean;
+  onClick?: () => void;
+  disabled?: boolean;
+  className?: string;
 }) {
+  const cls = `inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] transition-colors duration-[120ms] ${className}`;
+  const style: CSSProperties = {
+    backgroundColor: invert ? 'rgba(245,246,248,0.08)' : C.surfaceContainerLowest,
+    color: invert ? C.inverseOnSurface : C.onSurface,
+    border: invert ? '1px solid rgba(245,246,248,0.14)' : `1px solid ${C.outlineVariant}`,
+    opacity: disabled ? 0.5 : 1,
+  };
+  const inner = (
+    <span className="text-[14px] leading-[20px] font-semibold tracking-[0.1px] inline-flex items-center gap-2">
+      {children}
+    </span>
+  );
+  if (href && !disabled && !onClick) {
+    return (
+      <Link href={href} className={cls} style={style}>
+        {inner}
+      </Link>
+    );
+  }
   return (
-    <Link
-      href={href}
-      className="inline-flex items-center justify-center px-5 py-2.5 rounded-[8px] transition-colors duration-[120ms]"
-      style={{
-        backgroundColor: invert ? 'rgba(245,246,248,0.08)' : C.surfaceContainerLowest,
-        color: invert ? C.inverseOnSurface : C.onSurface,
-        border: invert ? '1px solid rgba(245,246,248,0.14)' : `1px solid ${C.outlineVariant}`,
-      }}
-    >
-      <span className="text-[14px] leading-[20px] font-semibold tracking-[0.1px]">
-        {children}
-      </span>
-    </Link>
+    <button type="button" onClick={onClick} disabled={disabled} className={cls} style={style}>
+      {inner}
+    </button>
   );
 }
 
@@ -396,9 +423,11 @@ export function Card({
 export function Chip({
   children,
   tone = 'default',
+  className = '',
 }: {
   children: ReactNode;
   tone?: 'default' | 'success' | 'warning' | 'pending' | 'error' | 'info' | 'primary';
+  className?: string;
 }) {
   const toneMap = {
     default: [C.surfaceVariant, C.onSurfaceVariant],
@@ -412,7 +441,7 @@ export function Chip({
   const [bg, fg] = toneMap[tone];
   return (
     <span
-      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-[0.3px]"
+      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-[0.3px] ${className}`}
       style={{ backgroundColor: bg, color: fg }}
     >
       {children}

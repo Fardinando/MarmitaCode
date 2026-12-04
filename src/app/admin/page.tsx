@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { STATUS_LABELS, type Order, type OrderStatus } from '@/lib/types';
+import { C, HeadlineLg, TitleMd, BodyLg, BodyMd, Chip, body, mono } from '@/components/ui';
 
 export const metadata = { title: '' };
 
@@ -9,7 +10,6 @@ export const dynamic = 'force-dynamic';
 export default async function AdminDashboard() {
   const admin = createAdminClient();
 
-  // Status que contam como "pago" (dinheiro realmente entrou).
   const PAID_STATUSES = ['pago', 'briefing_recebido', 'em_producao', 'publicado', 'manutencao'];
 
   const [
@@ -27,48 +27,86 @@ export default async function AdminDashboard() {
   ]);
 
   const recentOrders = (recent as Order[]) ?? [];
-  // Receita = soma de TODOS os pedidos efetivamente pagos.
   const revenue = ((paidOrders as { total_paid: number }[]) ?? []).reduce(
     (sum, o) => sum + Number(o.total_paid),
-    0
+    0,
   );
 
   return (
     <div>
-      <h1 className="text-4xl font-black italic uppercase tracking-tighter mb-10">Dashboard</h1>
+      <HeadlineLg style={{ color: C.onSurface }} className="mb-8">
+        Visão geral
+      </HeadlineLg>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
         <Stat label="Templates" value={String(templates ?? 0)} />
         <Stat label="Pedidos" value={String(orders ?? 0)} />
         <Stat label="Contratantes" value={String(clients ?? 0)} />
-        <Stat label="Receita (pagos)" value={`R$ ${revenue.toFixed(2).replace('.', ',')}`} highlight />
+        <Stat
+          label="Receita (pagos)"
+          value={`R$ ${revenue.toFixed(2).replace('.', ',')}`}
+          highlight
+        />
       </div>
 
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-[11px] font-black uppercase tracking-[0.4em] text-[#FF8C00]">Pedidos recentes</h2>
-        <Link href="/admin/pedidos" className="text-[10px] font-black uppercase tracking-widest text-white/40 hover:text-white">
-          Ver todos
+      <div className="flex items-center justify-between mb-5">
+        <span
+          className="text-[12px] font-semibold uppercase tracking-[0.2px]"
+          style={{ color: C.primary, ...body }}
+        >
+          Pedidos recentes
+        </span>
+        <Link
+          href="/admin/pedidos"
+          className="text-[13px] font-semibold"
+          style={{ color: C.onSurfaceVariant, ...body }}
+        >
+          Ver todos →
         </Link>
       </div>
 
       {recentOrders.length === 0 ? (
-        <div className="p-12 rounded-3xl bg-white/[0.02] border border-white/5 text-center text-white/30 font-bold">
-          Nenhum pedido ainda.
+        <div
+          className="p-12 rounded-[16px] text-center"
+          style={{
+            backgroundColor: C.surfaceContainerLowest,
+            border: `1px solid ${C.outlineVariant}`,
+          }}
+        >
+          <BodyLg>Nenhum pedido ainda.</BodyLg>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2">
           {recentOrders.map((o) => (
             <Link
               key={o.id}
               href="/admin/pedidos"
-              className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-[#FF8C00]/30 transition-all"
+              className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-[12px] transition-colors"
+              style={{
+                backgroundColor: C.surfaceContainerLowest,
+                border: `1px solid ${C.outlineVariant}`,
+              }}
             >
-              <span className="font-black uppercase text-sm">{o.template_slug ?? 'Personalizado'}</span>
-              <span className="text-white/40 text-xs font-bold">{o.contact_name}</span>
-              <span className="px-4 py-1.5 rounded-full bg-white/5 text-[9px] font-black uppercase tracking-widest">
+              <TitleMd style={{ color: C.onSurface }}>
+                {o.template_slug ?? 'Personalizado'}
+              </TitleMd>
+              <BodyMd style={{ margin: 0 }}>{o.contact_name}</BodyMd>
+              <Chip
+                tone={
+                  o.status === 'publicado'
+                    ? 'success'
+                    : o.status === 'em_producao'
+                      ? 'pending'
+                      : o.status === 'cancelado'
+                        ? 'error'
+                        : 'default'
+                }
+              >
                 {STATUS_LABELS[o.status as OrderStatus]}
+              </Chip>
+              <span className="text-[15px] font-semibold" style={{ color: C.primary, ...mono }}>
+                R$ {Number(o.total_paid).toFixed(2)}
               </span>
-              <span className="font-black text-[#FF8C00]">R$ {Number(o.total_paid).toFixed(2)}</span>
             </Link>
           ))}
         </div>
@@ -77,11 +115,35 @@ export default async function AdminDashboard() {
   );
 }
 
-function Stat({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
+function Stat({
+  label,
+  value,
+  highlight,
+}: {
+  label: string;
+  value: string;
+  highlight?: boolean;
+}) {
   return (
-    <div className={`p-6 rounded-3xl border ${highlight ? 'bg-[#FF8C00]/10 border-[#FF8C00]/20' : 'bg-white/[0.02] border-white/5'}`}>
-      <span className="block text-[9px] font-black uppercase tracking-widest text-white/30 mb-3">{label}</span>
-      <span className={`text-3xl font-black ${highlight ? 'text-[#FF8C00]' : ''}`}>{value}</span>
+    <div
+      className="p-5 rounded-[14px]"
+      style={{
+        backgroundColor: highlight ? C.primaryContainer : C.surfaceContainerLowest,
+        border: `1px solid ${highlight ? C.primary : C.outlineVariant}`,
+      }}
+    >
+      <span
+        className="block text-[12px] font-semibold uppercase tracking-[0.2px] mb-3"
+        style={{ color: C.onSurfaceVariant, ...body }}
+      >
+        {label}
+      </span>
+      <span
+        className="text-[28px] font-semibold"
+        style={{ color: highlight ? C.primary : C.onSurface, ...mono }}
+      >
+        {value}
+      </span>
     </div>
   );
 }

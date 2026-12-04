@@ -1,26 +1,26 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ExternalLink, ArrowUpRight, Zap, Target, Users, GraduationCap, Stethoscope } from 'lucide-react';
 import { IframePreview } from './IframePreview';
-import { CasesIllustration } from '@/components/HeroIllustrations';
 import {
   C,
-  serif,
-  sans,
   PageShell,
   Section,
-  SectionHead,
   Display,
-  Emph,
-  Lead,
-  Eyebrow,
+  HeadlineLg,
+  HeadlineMd,
+  TitleMd,
+  BodyLg,
+  BodyMd,
+  Chip,
+  Icon,
   PrimaryBtn,
   GhostBtn,
-  Numero,
+  body,
+  mono,
 } from '@/components/ui';
 
 export const metadata: Metadata = {
-  title: 'Cases · Sites reais que a gente fez',
+  title: 'Portfólio · Sites reais que a gente fez',
   description:
     'Portfólio de projetos reais da MarmitaCode — plataformas em produção com clientes pagantes.',
 };
@@ -38,8 +38,8 @@ interface Case {
   solution: string;
   result: string[];
   stack: string[];
-  colors: { primary: string; glow: string };
-  features: { icon: React.ReactNode; label: string; desc: string }[];
+  accent: string;
+  features: { icon: string; label: string; desc: string }[];
   previewImage?: string;
 }
 
@@ -53,25 +53,25 @@ const CASES: Case[] = [
     cliente: 'Projeto próprio',
     ano: '2026',
     about:
-      'Plataforma web completa com correção de redação por IA, simulados personalizados, questões inéditas no estilo ENEM e acompanhamento de evolução do aluno.',
+      'Plataforma web com correção de redação por IA, simulados personalizados, questões no estilo ENEM e acompanhamento da evolução do aluno.',
     problem:
-      'Alunos pré-vestibular pagam caro por correções de redação lentas e simulados genéricos. Faltava uma ferramenta que combinasse feedback instantâneo com um método adaptativo real.',
+      'Alunos pré-vestibular pagam caro por correções lentas e simulados genéricos. Faltava uma ferramenta que combinasse feedback instantâneo com método adaptativo real.',
     solution:
-      'Backend com IA custom-trained na matriz do ENEM, correção em segundos nas 5 competências, gerador de simulados que se adapta aos erros do aluno e dashboard de evolução com gráficos.',
+      'Backend com IA treinada na matriz do ENEM, correção em segundos nas 5 competências, simulados que se adaptam aos erros do aluno e dashboard de evolução com gráficos.',
     result: [
       'Correção de redação em segundos vs 3-7 dias de concorrentes',
       'Plano gratuito completo para captação',
       'Demo sem cadastro na própria landing',
       'Deploy em produção com domínio próprio',
     ],
-    stack: ['Next.js', 'IA custom', 'Supabase', 'Vercel', 'TailwindCSS'],
-    colors: { primary: '#5B6CFF', glow: 'rgba(91,108,255,0.4)' },
+    stack: ['Next.js', 'IA custom', 'Supabase', 'Vercel', 'Tailwind'],
+    accent: '#5B6CFF',
     previewImage: '/cases/apexenem.png',
     features: [
-      { icon: <Target size={16} />, label: 'Correção por IA', desc: 'Feedback nas 5 competências em segundos' },
-      { icon: <Zap size={16} />, label: 'Simulados adaptativos', desc: 'Prioriza seus pontos fracos' },
-      { icon: <Users size={16} />, label: 'Acompanhamento', desc: 'Gráficos de evolução ao vivo' },
-      { icon: <GraduationCap size={16} />, label: 'Questões inéditas', desc: 'Banco próprio no estilo ENEM' },
+      { icon: 'target', label: 'Correção por IA', desc: 'Feedback nas 5 competências em segundos.' },
+      { icon: 'bolt', label: 'Simulados adaptativos', desc: 'Prioriza seus pontos fracos.' },
+      { icon: 'group', label: 'Acompanhamento', desc: 'Gráficos de evolução ao vivo.' },
+      { icon: 'school', label: 'Questões inéditas', desc: 'Banco próprio no estilo ENEM.' },
     ],
   },
   {
@@ -85,22 +85,22 @@ const CASES: Case[] = [
     about:
       'Plataforma de ensino para médicos residentes e plantonistas. Área do aluno com cursos, trilhas de aprendizagem, materiais e acompanhamento de progresso.',
     problem:
-      'Médicos plantonistas precisam de atualização rápida e prática entre turnos. Plataformas genéricas de ensino não têm linguagem nem profundidade adequadas pra área médica.',
+      'Médicos plantonistas precisam de atualização rápida e prática entre turnos. Plataformas genéricas não têm linguagem nem profundidade adequadas pra área médica.',
     solution:
-      'Área de membros focada em UX pra uso rápido entre turnos, trilhas específicas por especialidade, autenticação segura e identidade visual sóbria compatível com o ambiente hospitalar.',
+      'Área de membros focada em UX pra uso rápido entre turnos, trilhas por especialidade, autenticação segura e identidade visual sóbria compatível com o ambiente hospitalar.',
     result: [
       'Interface limpa e séria, apropriada para profissionais',
       'Autenticação pronta pra escalar',
       'Design system coeso com acento esverdeado',
       'Deploy automático via Vercel',
     ],
-    stack: ['Next.js', 'Supabase Auth', 'TailwindCSS', 'Vercel'],
-    colors: { primary: '#2DD4BF', glow: 'rgba(45,212,191,0.4)' },
+    stack: ['Next.js', 'Supabase Auth', 'Tailwind', 'Vercel'],
+    accent: '#2DD4BF',
     features: [
-      { icon: <Stethoscope size={16} />, label: 'UX médica', desc: 'Pensada pro ambiente de plantão' },
-      { icon: <Users size={16} />, label: 'Área do aluno', desc: 'Login seguro, cursos e progresso' },
-      { icon: <Target size={16} />, label: 'Trilhas práticas', desc: 'Conteúdo organizado por especialidade' },
-      { icon: <Zap size={16} />, label: 'Acesso rápido', desc: 'Otimizado pra uso entre turnos' },
+      { icon: 'medical_services', label: 'UX médica', desc: 'Pensada pro ambiente de plantão.' },
+      { icon: 'group', label: 'Área do aluno', desc: 'Login seguro, cursos e progresso.' },
+      { icon: 'target', label: 'Trilhas práticas', desc: 'Organizadas por especialidade.' },
+      { icon: 'bolt', label: 'Acesso rápido', desc: 'Otimizado pra uso entre turnos.' },
     ],
   },
 ];
@@ -108,52 +108,50 @@ const CASES: Case[] = [
 export default function CasesPage() {
   return (
     <PageShell>
-      {/* HERO */}
-      <section className="relative px-6 pt-16 pb-12 md:pt-20 md:pb-16">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-[1.1fr_1fr] gap-10 items-center">
-          <div>
-            <Eyebrow>portfólio · sites nossos no ar</Eyebrow>
-            <Display size="xl">
-              Projetos em <Emph>produção.</Emph>
-            </Display>
-            <div className="mt-8 max-w-[48ch]">
-              <Lead>
-                A gente não só desenvolve — a gente lança. Esses são sites
-                nossos no ar agora, com usuários reais, dando lucro.
-              </Lead>
-            </div>
-          </div>
-          <div className="order-first md:order-last">
-            <CasesIllustration className="w-full h-auto max-w-[460px] mx-auto drop-shadow-[0_25px_50px_rgba(0,0,0,0.45)]" />
-          </div>
-        </div>
-      </section>
-
-      {/* CASES */}
       <Section>
-        <div className="max-w-6xl mx-auto space-y-24">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20 text-center">
+          <div className="flex justify-center mb-6">
+            <Chip tone="primary">Portfólio · sites nossos no ar</Chip>
+          </div>
+          <Display className="mx-auto max-w-[22ch]">
+            Projetos em produção, com usuários reais.
+          </Display>
+          <BodyLg className="mt-6 mx-auto max-w-[56ch]">
+            A gente não só desenvolve — a gente lança. São sites nossos no ar agora, com clientes
+            pagantes.
+          </BodyLg>
+        </div>
+      </Section>
+
+      <Section tone="low">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 pb-20 space-y-16">
           {CASES.map((c, i) => (
-            <CaseBlock key={c.slug} caseItem={c} index={i + 1} reverse={i % 2 === 1} />
+            <CaseBlock key={c.slug} caseItem={c} index={i + 1} />
           ))}
         </div>
       </Section>
 
-      {/* CTA FINAL */}
-      <Section divider>
-        <div className="max-w-4xl mx-auto">
-          <Display size="xl">
-            Seu site pode ser o <Emph>próximo.</Emph>
-          </Display>
-          <div className="mt-6 max-w-[52ch]">
-            <Lead>Mesma qualidade, mesmo cuidado — do briefing ao ar.</Lead>
-          </div>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <PrimaryBtn href="/templates">
-              Ver templates <ArrowUpRight size={14} />
-            </PrimaryBtn>
-            <GhostBtn href="/encomendar/personalizado?tier=premium">
-              Faça do zero
-            </GhostBtn>
+      <Section tone="invert">
+        <div className="max-w-5xl mx-auto px-4 md:px-6 py-16 md:py-20 text-center">
+          <HeadlineLg style={{ color: C.inverseOnSurface }} className="mb-5">
+            Seu site pode ser o próximo.
+          </HeadlineLg>
+          <BodyLg style={{ color: '#C9CBD1' }} className="mx-auto max-w-[52ch] mb-10">
+            Mesma qualidade, mesmo cuidado — do briefing ao ar.
+          </BodyLg>
+          <div className="flex flex-wrap gap-3 justify-center">
+            <PrimaryBtn href="/planos">Ver planos</PrimaryBtn>
+            <Link
+              href="/encomendar/personalizado?tier=premium"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] text-[14px] font-semibold"
+              style={{
+                border: `1px solid rgba(245,246,248,0.24)`,
+                color: C.inverseOnSurface,
+                ...body,
+              }}
+            >
+              Fazer do zero
+            </Link>
           </div>
         </div>
       </Section>
@@ -161,251 +159,180 @@ export default function CasesPage() {
   );
 }
 
-function CaseBlock({ caseItem: c, index, reverse }: { caseItem: Case; index: number; reverse: boolean }) {
+function CaseBlock({ caseItem: c, index }: { caseItem: Case; index: number }) {
   return (
-    <article id={c.slug} className="relative scroll-mt-24">
-      <div
-        className="relative rounded-3xl overflow-hidden"
-        style={{
-          backgroundColor: C.bgElevated,
-          border: `1px solid ${C.border}`,
-        }}
-      >
-        {/* Header do case */}
-        <div className="relative p-8 md:p-12">
-          <div className="flex items-start justify-between gap-6 flex-wrap mb-8">
-            <div>
-              <div className="flex items-center gap-3 mb-5">
-                <Numero n={index} />
-                <span
-                  className="w-1.5 h-1.5 rounded-full"
-                  style={{ backgroundColor: c.colors.primary }}
-                />
-                <span
-                  className="text-sm italic"
-                  style={{ ...serif, color: c.colors.primary }}
-                >
-                  no ar · {c.category}
-                </span>
-              </div>
-              <h2
-                className="text-5xl md:text-7xl leading-[0.95] mb-3"
-                style={{
-                  ...serif,
-                  fontWeight: 500,
-                  color: C.text,
-                  fontVariationSettings: '"opsz" 144, "SOFT" 40',
-                }}
+    <article
+      id={c.slug}
+      className="relative scroll-mt-24 rounded-[20px] overflow-hidden"
+      style={{
+        backgroundColor: C.surfaceContainerLowest,
+        border: `1px solid ${C.outlineVariant}`,
+      }}
+    >
+      <div className="p-8 md:p-10">
+        <div className="flex items-start justify-between gap-6 flex-wrap mb-7">
+          <div>
+            <div className="flex items-center gap-3 mb-4">
+              <span
+                className="text-[12px] font-semibold uppercase tracking-[0.2px]"
+                style={{ color: C.onSurfaceVariant, ...mono }}
               >
-                {c.title}
-              </h2>
-              <p
-                className="text-lg italic"
-                style={{ ...serif, color: C.textMuted }}
+                MC-{String(index).padStart(3, '0')}
+              </span>
+              <span className="w-1 h-1 rounded-full" style={{ backgroundColor: C.outline }} />
+              <span
+                className="text-[12px] font-semibold uppercase tracking-[0.2px]"
+                style={{ color: c.accent, ...body }}
               >
-                {c.tagline}
-              </p>
+                {c.category}
+              </span>
             </div>
-            <a
-              href={c.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold shrink-0 transition-transform hover:translate-x-1"
-              style={{ backgroundColor: c.colors.primary, color: '#0A0A0A' }}
-            >
-              Visitar site
-              <ExternalLink size={14} />
-            </a>
+            <HeadlineLg style={{ color: C.onSurface }}>{c.title}</HeadlineLg>
+            <BodyMd className="mt-2">{c.tagline}</BodyMd>
           </div>
+          <a
+            href={c.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] text-[14px] font-semibold shrink-0 transition-colors"
+            style={{ backgroundColor: c.accent, color: '#FFFFFF', ...body }}
+          >
+            Visitar site <Icon name="open_in_new" style={{ fontSize: 16 }} />
+          </a>
+        </div>
 
-          {/* Mockup browser frame */}
+        <div
+          className="relative rounded-[14px] overflow-hidden"
+          style={{ border: `1px solid ${C.outlineVariant}`, backgroundColor: C.surfaceContainer }}
+        >
           <div
-            className="relative rounded-2xl overflow-hidden shadow-2xl"
+            className="flex items-center gap-2 px-4 py-2.5"
             style={{
-              border: `1px solid ${C.border}`,
-              backgroundColor: C.bg,
+              borderBottom: `1px solid ${C.outlineVariant}`,
+              backgroundColor: C.surfaceContainerHigh,
             }}
           >
-            <div
-              className="flex items-center gap-2 px-4 py-3"
-              style={{ borderBottom: `1px solid ${C.border}`, backgroundColor: C.bgSoft }}
-            >
-              <span className="w-3 h-3 rounded-full" style={{ backgroundColor: 'rgba(239,68,68,0.6)' }} />
-              <span className="w-3 h-3 rounded-full" style={{ backgroundColor: 'rgba(251,191,36,0.6)' }} />
-              <span className="w-3 h-3 rounded-full" style={{ backgroundColor: 'rgba(16,185,129,0.6)' }} />
-              <div className="flex-1 flex justify-center">
-                <span
-                  className="px-4 py-1 rounded-full text-[11px]"
+            <span className="w-3 h-3 rounded-full" style={{ backgroundColor: '#EF4444' }} />
+            <span className="w-3 h-3 rounded-full" style={{ backgroundColor: '#F59E0B' }} />
+            <span className="w-3 h-3 rounded-full" style={{ backgroundColor: '#10B981' }} />
+            <div className="flex-1 flex justify-center">
+              <span
+                className="px-3 py-1 rounded-full text-[12px]"
+                style={{
+                  border: `1px solid ${C.outlineVariant}`,
+                  color: C.onSurfaceVariant,
+                  backgroundColor: C.surfaceContainerLowest,
+                  ...mono,
+                }}
+              >
+                {c.url.replace(/^https?:\/\//, '')}
+              </span>
+            </div>
+          </div>
+          <div className="relative aspect-video overflow-hidden" style={{ backgroundColor: C.surfaceContainerLow }}>
+            {c.previewImage ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={c.previewImage}
+                alt={`Preview ${c.title}`}
+                className="absolute inset-0 w-full h-full object-cover object-top"
+                loading="lazy"
+              />
+            ) : (
+              <IframePreview url={c.url} title={`Preview ${c.title}`} />
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div
+        className="grid md:grid-cols-[1fr_1.3fr] gap-10 p-8 md:p-10"
+        style={{ borderTop: `1px solid ${C.outlineVariant}`, backgroundColor: C.surfaceContainerLow }}
+      >
+        <div>
+          <SmallLabel accent={c.accent}>Destaques</SmallLabel>
+          <div className="mt-4 space-y-3">
+            {c.features.map((f) => (
+              <div
+                key={f.label}
+                className="flex items-start gap-3 p-4 rounded-[12px]"
+                style={{
+                  backgroundColor: C.surfaceContainerLowest,
+                  border: `1px solid ${C.outlineVariant}`,
+                }}
+              >
+                <div
+                  className="w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0"
                   style={{
-                    border: `1px solid ${C.border}`,
-                    color: C.textFaint,
-                    fontFamily: 'ui-monospace, SFMono-Regular, monospace',
+                    backgroundColor: `${c.accent}1F`,
+                    color: c.accent,
                   }}
                 >
-                  {c.url.replace(/^https?:\/\//, '')}
-                </span>
-              </div>
-            </div>
-            <div className="relative aspect-video overflow-hidden" style={{ backgroundColor: C.bg }}>
-              {c.previewImage ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={c.previewImage}
-                  alt={`Preview ${c.title}`}
-                  className="hidden sm:block absolute inset-0 w-full h-full object-cover object-top"
-                  loading="lazy"
-                />
-              ) : (
-                <IframePreview url={c.url} title={`Preview ${c.title}`} />
-              )}
-              <div className="sm:hidden absolute inset-0 flex items-center justify-center overflow-hidden">
-                <div className="relative text-center px-6">
-                  <div
-                    className="text-5xl mb-2"
-                    style={{ ...serif, fontWeight: 500, color: c.colors.primary }}
-                  >
-                    {c.title}
-                  </div>
-                  <div
-                    className="text-xs tracking-widest"
-                    style={{ ...sans, color: C.textFaint, fontFamily: 'ui-monospace, monospace' }}
-                  >
-                    {c.url.replace(/^https?:\/\//, '')}
-                  </div>
+                  <Icon name={f.icon} style={{ fontSize: 18 }} />
+                </div>
+                <div>
+                  <TitleMd style={{ color: C.onSurface }}>{f.label}</TitleMd>
+                  <BodyMd className="mt-1">{f.desc}</BodyMd>
                 </div>
               </div>
-              <a
-                href={c.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Abrir ${c.title}`}
-                className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent hover:from-black/80 transition-colors flex items-end justify-center p-6 group"
-              >
-                <span
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold shadow-xl group-hover:scale-105 transition-transform"
-                  style={{ backgroundColor: c.colors.primary, color: '#0A0A0A' }}
-                >
-                  Abrir {c.title.toLowerCase()} em nova aba
-                  <ExternalLink size={12} />
-                </span>
-              </a>
+            ))}
+          </div>
+
+          <div
+            className="mt-7 pt-6 space-y-3 text-[14px]"
+            style={{ borderTop: `1px solid ${C.outlineVariant}` }}
+          >
+            <MetaRow label="Cliente" value={c.cliente} />
+            <MetaRow label="Ano" value={c.ano} mono />
+            <div>
+              <SmallLabel accent={C.onSurfaceVariant}>Stack</SmallLabel>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {c.stack.map((s) => (
+                  <span
+                    key={s}
+                    className="px-2.5 py-1 rounded-full text-[12px]"
+                    style={{
+                      backgroundColor: C.surfaceContainerLowest,
+                      border: `1px solid ${C.outlineVariant}`,
+                      color: C.onSurface,
+                      ...mono,
+                    }}
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Conteúdo */}
-        <div
-          className={`grid md:grid-cols-[1fr_1.3fr] gap-10 md:gap-16 p-8 md:p-12 ${reverse ? 'md:[&>*:first-child]:order-2' : ''}`}
-          style={{ borderTop: `1px solid ${C.border}` }}
-        >
+        <div className="space-y-6">
+          <TextBlock label="Sobre o projeto" title="O que é" accent={c.accent}>
+            {c.about}
+          </TextBlock>
+          <TextBlock label="O desafio" title="O problema" accent={c.accent}>
+            {c.problem}
+          </TextBlock>
+          <TextBlock label="A proposta" title="A solução" accent={c.accent}>
+            {c.solution}
+          </TextBlock>
           <div>
-            <div
-              className="text-xs tracking-[0.2em] uppercase mb-5"
-              style={{ color: c.colors.primary, ...sans, fontWeight: 700 }}
-            >
-              Destaques
-            </div>
-            <div className="space-y-3">
-              {c.features.map((f) => (
-                <div
-                  key={f.label}
-                  className="flex items-start gap-4 p-4 rounded-2xl"
-                  style={{
-                    backgroundColor: C.bgSoft,
-                    border: `1px solid ${C.border}`,
-                  }}
+            <SmallLabel accent={c.accent}>Resultados</SmallLabel>
+            <ul className="mt-3 space-y-2">
+              {c.result.map((r) => (
+                <li
+                  key={r}
+                  className="flex items-start gap-3 text-[15px] leading-[24px]"
+                  style={{ color: C.onSurface, ...body }}
                 >
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{
-                      backgroundColor: `${c.colors.primary}18`,
-                      color: c.colors.primary,
-                    }}
-                  >
-                    {f.icon}
-                  </div>
-                  <div>
-                    <div className="text-sm" style={{ ...serif, fontWeight: 600, color: C.text }}>
-                      {f.label}
-                    </div>
-                    <div
-                      className="text-sm mt-1 leading-relaxed"
-                      style={{ color: C.textMuted, ...serif, fontStyle: 'italic' }}
-                    >
-                      {f.desc}
-                    </div>
-                  </div>
-                </div>
+                  <Icon
+                    name="check_circle"
+                    style={{ fontSize: 18, color: c.accent, marginTop: 3, flexShrink: 0 }}
+                  />
+                  <span>{r}</span>
+                </li>
               ))}
-            </div>
-
-            <div
-              className="mt-8 pt-6 space-y-3 text-sm"
-              style={{ borderTop: `1px solid ${C.border}` }}
-            >
-              <MetaRow label="Cliente" value={c.cliente} />
-              <MetaRow label="Ano" value={c.ano} />
-              <div>
-                <div
-                  className="text-xs uppercase tracking-widest mb-2"
-                  style={{ color: C.textFaint, ...sans, fontWeight: 700 }}
-                >
-                  Stack
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {c.stack.map((s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 rounded-full text-xs"
-                      style={{
-                        backgroundColor: C.bgSoft,
-                        border: `1px solid ${C.border}`,
-                        color: C.textMuted,
-                        ...sans,
-                        fontWeight: 500,
-                      }}
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-8">
-            <TextBlock label="Sobre o projeto" title="O que é" accent={c.colors.primary}>
-              {c.about}
-            </TextBlock>
-            <TextBlock label="O desafio" title="O problema" accent={c.colors.primary}>
-              {c.problem}
-            </TextBlock>
-            <TextBlock label="A proposta" title="A solução" accent={c.colors.primary}>
-              {c.solution}
-            </TextBlock>
-            <div>
-              <div
-                className="text-xs tracking-[0.2em] uppercase mb-4"
-                style={{ color: c.colors.primary, ...sans, fontWeight: 700 }}
-              >
-                Resultados
-              </div>
-              <ul className="space-y-2">
-                {c.result.map((r) => (
-                  <li
-                    key={r}
-                    className="flex items-start gap-3 text-[15px] leading-relaxed"
-                    style={{ color: C.textMuted, ...serif }}
-                  >
-                    <span
-                      className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
-                      style={{ backgroundColor: c.colors.primary }}
-                    />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </ul>
           </div>
         </div>
       </div>
@@ -426,43 +353,41 @@ function TextBlock({
 }) {
   return (
     <div>
-      <div
-        className="text-xs tracking-[0.2em] uppercase mb-2"
-        style={{ color: accent, ...sans, fontWeight: 700 }}
-      >
-        {label}
-      </div>
-      <h3
-        className="text-2xl mb-3"
-        style={{ ...serif, fontWeight: 500, color: C.text }}
-      >
+      <SmallLabel accent={accent}>{label}</SmallLabel>
+      <TitleMd className="mt-2 mb-2" style={{ color: C.onSurface }}>
         {title}
-      </h3>
-      <p
-        className="text-[15px] leading-relaxed"
-        style={{ color: C.textMuted, ...serif }}
-      >
-        {children}
-      </p>
+      </TitleMd>
+      <BodyMd>{children}</BodyMd>
     </div>
   );
 }
 
-function MetaRow({ label, value }: { label: string; value: string }) {
+function MetaRow({ label, value, mono: useMono }: { label: string; value: string; mono?: boolean }) {
   return (
     <div className="flex justify-between gap-3">
       <span
-        className="text-xs uppercase tracking-widest"
-        style={{ color: C.textFaint, ...sans, fontWeight: 700 }}
+        className="text-[12px] font-semibold uppercase tracking-[0.2px]"
+        style={{ color: C.onSurfaceVariant, ...body }}
       >
         {label}
       </span>
       <span
-        className="text-sm text-right"
-        style={{ ...serif, color: C.text, fontStyle: 'italic' }}
+        className="text-[14px] text-right"
+        style={{ color: C.onSurface, ...(useMono ? mono : body) }}
       >
         {value}
       </span>
     </div>
+  );
+}
+
+function SmallLabel({ accent, children }: { accent: string; children: React.ReactNode }) {
+  return (
+    <span
+      className="text-[12px] font-semibold uppercase tracking-[0.2px]"
+      style={{ color: accent, ...body }}
+    >
+      {children}
+    </span>
   );
 }

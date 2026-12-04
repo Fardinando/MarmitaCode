@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { signIn, signUp } from '@/app/login/actions';
 import { cn } from '@/lib/utils';
+import { C, body } from '@/components/ui';
 
 export function LoginForm({
   defaultMode = 'signin',
@@ -15,20 +16,31 @@ export function LoginForm({
 
   return (
     <div>
-      <div className="flex p-1.5 bg-white/5 rounded-2xl border border-white/5 mb-8">
-        {(['signin', 'signup'] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            onClick={() => setMode(m)}
-            className={cn(
-              'flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all',
-              mode === m ? 'bg-[#FF8C00] text-black' : 'text-white/30 hover:text-white/60'
-            )}
-          >
-            {m === 'signin' ? 'Entrar' : 'Criar conta'}
-          </button>
-        ))}
+      <div
+        className="flex p-1 rounded-[12px] mb-6"
+        style={{
+          backgroundColor: C.surfaceContainerLow,
+          border: `1px solid ${C.outlineVariant}`,
+        }}
+      >
+        {(['signin', 'signup'] as const).map((m) => {
+          const active = mode === m;
+          return (
+            <button
+              key={m}
+              type="button"
+              onClick={() => setMode(m)}
+              className={cn('flex-1 py-2.5 rounded-[10px] text-[13px] font-semibold transition-colors')}
+              style={{
+                backgroundColor: active ? C.primary : 'transparent',
+                color: active ? C.onPrimary : C.onSurfaceVariant,
+                ...body,
+              }}
+            >
+              {m === 'signin' ? 'Entrar' : 'Criar conta'}
+            </button>
+          );
+        })}
       </div>
 
       <form action={mode === 'signin' ? signIn : signUp} className="space-y-4">
@@ -42,7 +54,8 @@ export function LoginForm({
 
         <button
           type="submit"
-          className="w-full py-5 mt-4 bg-white text-black font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-[#FF8C00] transition-all active:scale-95"
+          className="w-full py-4 mt-2 rounded-[12px] font-semibold text-[14px] transition-colors"
+          style={{ backgroundColor: C.primary, color: C.onPrimary, ...body }}
         >
           {mode === 'signin' ? 'Entrar' : 'Criar conta'}
         </button>
@@ -66,7 +79,10 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="block text-[10px] font-black uppercase tracking-widest text-white/40 mb-2">
+      <span
+        className="block text-[12px] font-semibold uppercase tracking-[0.2px] mb-2"
+        style={{ color: C.onSurfaceVariant, ...body }}
+      >
         {label}
       </span>
       <input
@@ -74,7 +90,12 @@ function Field({
         type={type}
         placeholder={placeholder}
         required={required}
-        className="w-full px-5 py-4 bg-white/5 border border-white/10 rounded-2xl text-sm outline-none focus:border-[#FF8C00]/50 transition-colors"
+        className="w-full px-4 py-3 rounded-[10px] text-[14px] outline-none transition-colors"
+        style={{
+          backgroundColor: C.surfaceContainerLowest,
+          border: `1px solid ${C.outlineVariant}`,
+          color: C.onSurface,
+        }}
       />
     </label>
   );

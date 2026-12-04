@@ -3,9 +3,9 @@
 import React, { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Bot, MoreVertical, CheckCheck, Sparkles, ChefHat } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/lib/site-config';
+import { C, Icon, body } from '@/components/ui';
 
 interface MiniTemplate {
   slug: string;
@@ -34,7 +34,7 @@ export const WhatsAppWidget = () => {
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: 'bot',
-      text: 'Olá! Sou o assistente da MarmitaCode. Me conte o que você precisa que eu recomendo o template e o plano ideais pra você.',
+      text: 'Olá! Sou o assistente da MarmitaCode. Me conta o que você precisa que eu recomendo o template e o plano ideais pra você.',
     },
   ]);
   const chatEndRef = useRef<HTMLDivElement>(null);
@@ -56,12 +56,12 @@ export const WhatsAppWidget = () => {
     const t = text.toLowerCase();
     const keywords: Record<string, string[]> = {
       'E-commerce': ['loja', 'ecommerce', 'e-commerce', 'vender produto', 'carrinho', 'checkout'],
-      'Cursos': ['curso', 'aula', 'membros', 'ensinar', 'ebook'],
+      Cursos: ['curso', 'aula', 'membros', 'ensinar', 'ebook'],
       'Portfólio': ['portfólio', 'portfolio', 'trabalhos', 'projetos', 'freelancer'],
       'Landing Page': ['landing', 'captura', 'anúncio', 'leads', 'lancamento', 'lançamento'],
-      'Institucional': ['empresa', 'institucional', 'institucional', 'apresentar minha empresa'],
-      'Restaurante': ['restaurante', 'cardápio', 'cardapio', 'comida', 'delivery'],
-      'Blog': ['blog', 'artigos', 'notícias', 'noticias'],
+      Institucional: ['empresa', 'institucional', 'apresentar minha empresa'],
+      Restaurante: ['restaurante', 'cardápio', 'cardapio', 'comida', 'delivery'],
+      Blog: ['blog', 'artigos', 'notícias', 'noticias'],
     };
 
     const cats = new Set<string>();
@@ -88,7 +88,7 @@ export const WhatsAppWidget = () => {
           ...prev,
           {
             role: 'bot',
-            text: 'Perfeito! Um projeto 100% personalizado é feito do zero, com tudo do jeitinho que você pedir. Você preenche o briefing e a gente monta sob medida.',
+            text: 'Perfeito! Um projeto 100% personalizado é feito do zero, do jeitinho que você pedir. Você preenche o briefing e a gente monta sob medida.',
           },
         ]);
         return;
@@ -106,7 +106,7 @@ export const WhatsAppWidget = () => {
           ...prev,
           {
             role: 'bot',
-            text: 'Ainda não tenho um template cadastrado pra isso, mas posso criar um site 100% personalizado pra você!',
+            text: 'Ainda não tenho template cadastrado pra isso, mas posso criar um site 100% personalizado pra você.',
           },
         ]);
       }
@@ -114,53 +114,85 @@ export const WhatsAppWidget = () => {
   };
 
   return (
-    <div className="fixed bottom-8 right-8 z-[100]">
+    <div className="fixed bottom-6 right-6 z-[100]">
       <AnimatePresence>
         {!isOpen && (
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 20 }}
-            className="absolute right-20 bottom-4 bg-[#FF8C00] text-black text-[10px] font-black px-4 py-2 rounded-full whitespace-nowrap shadow-2xl flex items-center gap-1.5"
+            className="absolute right-20 bottom-4 text-[12px] font-semibold px-3 py-1.5 rounded-full whitespace-nowrap flex items-center gap-1.5"
+            style={{
+              backgroundColor: C.inverseSurface,
+              color: C.inverseOnSurface,
+              boxShadow: '0 10px 30px rgba(11,12,14,0.14)',
+              ...body,
+            }}
           >
-            <Sparkles size={12} /> qual template combina com você?
+            <Icon name="auto_awesome" style={{ fontSize: 14 }} /> qual template combina com você?
           </motion.div>
         )}
       </AnimatePresence>
 
       <motion.button
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.92 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-16 h-16 bg-[#FF8C00] rounded-full flex items-center justify-center shadow-[0_10px_40px_rgba(255,140,0,0.3)] text-black relative"
+        className="w-14 h-14 rounded-full flex items-center justify-center relative"
+        style={{
+          backgroundColor: C.primary,
+          color: C.onPrimary,
+          boxShadow: '0 10px 30px rgba(184,75,0,0.3)',
+        }}
       >
-        {isOpen ? <X size={28} /> : <Bot size={30} />}
+        <Icon name={isOpen ? 'close' : 'smart_toy'} style={{ fontSize: 26 }} />
       </motion.button>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 100, scale: 0.5, originX: 1, originY: 1 }}
+            initial={{ opacity: 0, y: 60, scale: 0.9, originX: 1, originY: 1 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 100, scale: 0.5 }}
-            className="absolute bottom-20 right-0 w-[22rem] h-[520px] bg-[#0a0a0a] rounded-3xl shadow-2xl flex flex-col overflow-hidden text-white border border-white/10"
+            exit={{ opacity: 0, y: 60, scale: 0.9 }}
+            className="absolute bottom-16 right-0 w-[22rem] h-[520px] rounded-[20px] flex flex-col overflow-hidden"
+            style={{
+              backgroundColor: C.surfaceContainerLowest,
+              border: `1px solid ${C.outlineVariant}`,
+              color: C.onSurface,
+              boxShadow: '0 20px 60px rgba(11,12,14,0.18)',
+            }}
           >
-            <div className="p-4 bg-[#FF8C00] text-black flex justify-between items-center shrink-0">
+            <div
+              className="p-4 flex justify-between items-center shrink-0"
+              style={{ backgroundColor: C.primary, color: C.onPrimary }}
+            >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center">
-                  <Bot size={22} />
+                <div
+                  className="w-10 h-10 rounded-[12px] flex items-center justify-center"
+                  style={{ backgroundColor: 'rgba(255,255,255,0.16)' }}
+                >
+                  <Icon name="smart_toy" style={{ fontSize: 22 }} />
                 </div>
                 <div>
-                  <h4 className="font-black text-sm leading-tight">Assistente MarmitaCode</h4>
-                  <span className="text-[10px] font-bold opacity-70" suppressHydrationWarning>
+                  <div className="text-[14px] font-semibold leading-tight" style={body}>
+                    Assistente MarmitaCode
+                  </div>
+                  <span
+                    className="text-[11px] opacity-80"
+                    suppressHydrationWarning
+                    style={body}
+                  >
                     {mounted ? 'online agora' : ''}
                   </span>
                 </div>
               </div>
-              <MoreVertical size={18} className="opacity-60" />
+              <Icon name="more_vert" style={{ fontSize: 18, opacity: 0.6 }} />
             </div>
 
-            <div className="flex-1 p-4 overflow-y-auto space-y-4 text-[13px]">
+            <div
+              className="flex-1 p-4 overflow-y-auto space-y-3 text-[13px]"
+              style={{ backgroundColor: C.surface, ...body }}
+            >
               {messages.map((m, i) => {
                 if ('recommendations' in m) {
                   return (
@@ -169,29 +201,58 @@ export const WhatsAppWidget = () => {
                         <Link
                           key={r.slug}
                           href={`/templates/${r.slug}`}
-                          className="block p-3 rounded-2xl bg-white/5 border border-white/10 hover:border-[#FF8C00]/40 transition-all"
+                          className="block p-3 rounded-[12px]"
+                          style={{
+                            backgroundColor: C.surfaceContainerLowest,
+                            border: `1px solid ${C.outlineVariant}`,
+                          }}
                         >
-                          <span className="block text-[9px] font-black text-[#FF8C00] uppercase tracking-widest">
+                          <span
+                            className="block text-[11px] font-semibold uppercase tracking-[0.2px]"
+                            style={{ color: C.primary, ...body }}
+                          >
                             {r.category}
                           </span>
-                          <span className="block font-black text-sm">{r.name}</span>
+                          <span
+                            className="block text-[14px] font-semibold"
+                            style={{ color: C.onSurface, ...body }}
+                          >
+                            {r.name}
+                          </span>
                         </Link>
                       ))}
                     </div>
                   );
                 }
                 return (
-                  <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div
+                    key={i}
+                    className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                  >
                     <div
                       className={cn(
-                        'max-w-[85%] p-3 rounded-2xl',
-                        m.role === 'user' ? 'bg-[#FF8C00] text-black rounded-tr-none' : 'bg-white/5 rounded-tl-none'
+                        'max-w-[85%] p-3 rounded-[14px]',
+                        m.role === 'user' ? 'rounded-tr-none' : 'rounded-tl-none',
                       )}
+                      style={
+                        m.role === 'user'
+                          ? { backgroundColor: C.primary, color: C.onPrimary }
+                          : {
+                              backgroundColor: C.surfaceContainerLowest,
+                              color: C.onSurface,
+                              border: `1px solid ${C.outlineVariant}`,
+                            }
+                      }
                     >
                       {m.text}
-                      <div className="flex justify-end gap-1 mt-1">
-                        {m.role === 'user' && <CheckCheck size={12} className="text-black/50" />}
-                      </div>
+                      {m.role === 'user' && (
+                        <div className="flex justify-end mt-1">
+                          <Icon
+                            name="done_all"
+                            style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)' }}
+                          />
+                        </div>
+                      )}
                     </div>
                   </div>
                 );
@@ -202,7 +263,13 @@ export const WhatsAppWidget = () => {
                     <button
                       key={q}
                       onClick={() => handleSend(q)}
-                      className="px-3 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold hover:border-[#FF8C00]/40 transition-all"
+                      className="px-3 py-1.5 rounded-full text-[12px] font-semibold"
+                      style={{
+                        backgroundColor: C.surfaceContainerLowest,
+                        border: `1px solid ${C.outlineVariant}`,
+                        color: C.onSurface,
+                        ...body,
+                      }}
                     >
                       {q}
                     </button>
@@ -212,30 +279,41 @@ export const WhatsAppWidget = () => {
               <div ref={chatEndRef} />
             </div>
 
-            {/* Botão WhatsApp destacado */}
             <a
-              href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Olá! Vim do site da MarmitaCode e quero conversar.')}`}
+              href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
+                'Olá! Vim do site da MarmitaCode e quero conversar.',
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mx-3 mb-2 flex items-center justify-center gap-2 py-3 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-black uppercase tracking-widest rounded-full"
+              className="mx-3 mb-2 flex items-center justify-center gap-2 py-2.5 text-[13px] font-semibold rounded-[10px]"
+              style={{ backgroundColor: '#25D366', color: '#00140A', ...body }}
             >
-              <ChefHat size={16} /> Converse com o nosso Chef
+              <Icon name="chat" style={{ fontSize: 16 }} /> Converse com o Chef
             </a>
 
-            <div className="p-3 flex items-center gap-2 border-t border-white/5">
+            <div
+              className="p-3 flex items-center gap-2"
+              style={{ borderTop: `1px solid ${C.outlineVariant}` }}
+            >
               <input
                 type="text"
                 placeholder="Escreva sua dúvida..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                className="flex-1 bg-white/5 rounded-full px-4 py-3 outline-none text-sm border border-white/10"
+                className="flex-1 rounded-[10px] px-3 py-2.5 outline-none text-[14px]"
+                style={{
+                  backgroundColor: C.surfaceContainerLowest,
+                  border: `1px solid ${C.outlineVariant}`,
+                  color: C.onSurface,
+                }}
               />
               <button
                 onClick={() => handleSend()}
-                className="w-11 h-11 bg-[#FF8C00] text-black rounded-full flex items-center justify-center hover:scale-105 transition-transform"
+                className="w-10 h-10 rounded-[10px] flex items-center justify-center"
+                style={{ backgroundColor: C.primary, color: C.onPrimary }}
               >
-                <Send size={18} />
+                <Icon name="send" style={{ fontSize: 18 }} />
               </button>
             </div>
           </motion.div>

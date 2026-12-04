@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { requireAdmin } from '@/lib/auth';
+import { C, body } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
 
 const NAV = [
-  { href: '/admin', label: 'Dashboard' },
+  { href: '/admin', label: 'Visão geral' },
   { href: '/admin/templates', label: 'Templates' },
   { href: '/admin/pedidos', label: 'Pedidos' },
   { href: '/admin/contratantes', label: 'Contratantes' },
@@ -21,17 +22,30 @@ export default async function AdminLayout({
   await requireAdmin();
 
   return (
-    <div className="min-h-screen bg-black text-white flex">
-      <aside className="w-64 shrink-0 border-r border-white/5 p-8 hidden lg:block">
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-[#FF8C00] mb-10">
-          Admin
+    <div
+      className="min-h-screen flex"
+      style={{ backgroundColor: C.surfaceContainerLow, color: C.onSurface }}
+    >
+      <aside
+        className="w-64 shrink-0 p-6 hidden lg:block"
+        style={{
+          backgroundColor: C.surfaceContainerLowest,
+          borderRight: `1px solid ${C.outlineVariant}`,
+        }}
+      >
+        <p
+          className="text-[12px] font-semibold uppercase tracking-[0.2px] mb-8"
+          style={{ color: C.primary, ...body }}
+        >
+          Painel admin
         </p>
-        <nav className="space-y-2">
+        <nav className="space-y-1">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="block px-4 py-3 rounded-2xl text-[11px] font-black uppercase tracking-widest text-white/50 hover:text-white hover:bg-white/5 transition-all"
+              className="block px-3 py-2 rounded-[10px] text-[14px] font-semibold transition-colors"
+              style={{ color: C.onSurfaceVariant, ...body }}
             >
               {item.label}
             </Link>
@@ -40,14 +54,25 @@ export default async function AdminLayout({
       </aside>
 
       <div className="flex-1 min-w-0">
-        <div className="lg:hidden flex gap-3 overflow-x-auto p-4 border-b border-white/5">
+        <div
+          className="lg:hidden flex gap-3 overflow-x-auto p-4"
+          style={{
+            borderBottom: `1px solid ${C.outlineVariant}`,
+            backgroundColor: C.surfaceContainerLowest,
+          }}
+        >
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="whitespace-nowrap text-[10px] font-black uppercase tracking-widest text-white/50">
+            <Link
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap text-[13px] font-semibold"
+              style={{ color: C.onSurfaceVariant, ...body }}
+            >
               {item.label}
             </Link>
           ))}
         </div>
-        <div className="p-8 lg:p-12">{children}</div>
+        <div className="p-6 lg:p-10 max-w-6xl">{children}</div>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { STATUS_LABELS, TIER_LABELS, type Order, type OrderStatus } from '@/lib/types';
 import { updateOrderStatus } from '@/app/admin/actions';
+import { C, HeadlineLg, BodyMd, Chip, body, mono } from '@/components/ui';
 
 export const metadata = { title: '' };
 
@@ -55,84 +56,128 @@ export default async function AdminOrdersPage({
     return s ? `?${s}` : '';
   };
 
+  const cardStyle = {
+    backgroundColor: C.surfaceContainerLowest,
+    border: `1px solid ${C.outlineVariant}`,
+  };
+
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-        <h1 className="text-4xl font-black italic uppercase tracking-tighter">Pedidos</h1>
-        <span className="text-[11px] font-black uppercase tracking-widest text-white/40">
-          {total} total · página {page} de {totalPages}
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <HeadlineLg style={{ color: C.onSurface }}>Pedidos</HeadlineLg>
+        <span
+          className="text-[12px] font-semibold"
+          style={{ color: C.onSurfaceVariant, ...mono }}
+        >
+          {total} · pág. {page}/{totalPages}
         </span>
       </div>
 
-      {/* Filtros de status */}
-      <div className="flex flex-wrap gap-2 mb-8">
-        <Link
+      <div className="flex flex-wrap gap-2 mb-7">
+        <FilterChip
           href={`/admin/pedidos${qs({ status: undefined, page: undefined })}`}
-          className={`px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest ${
-            !statusFilter ? 'bg-[#FF8C00] text-black' : 'bg-white/5 text-white/50 hover:text-white'
-          }`}
+          active={!statusFilter}
         >
           Todos
-        </Link>
+        </FilterChip>
         {STATUSES.map((s) => (
-          <Link
+          <FilterChip
             key={s}
             href={`/admin/pedidos${qs({ status: s, page: undefined })}`}
-            className={`px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest ${
-              statusFilter === s ? 'bg-[#FF8C00] text-black' : 'bg-white/5 text-white/50 hover:text-white'
-            }`}
+            active={statusFilter === s}
           >
             {STATUS_LABELS[s]}
-          </Link>
+          </FilterChip>
         ))}
       </div>
 
       {orders.length === 0 ? (
-        <p className="text-white/30 font-bold">Nenhum pedido encontrado.</p>
+        <BodyMd>Nenhum pedido encontrado.</BodyMd>
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-4">
           {orders.map((o) => (
-            <details key={o.id} className="rounded-3xl bg-white/[0.02] border border-white/5 p-7">
-              <summary className="cursor-pointer flex flex-wrap items-center gap-5 justify-between">
-                <span className="font-black uppercase text-sm">
+            <details key={o.id} className="rounded-[14px] p-6" style={cardStyle}>
+              <summary className="cursor-pointer flex flex-wrap items-center gap-4 justify-between">
+                <span className="text-[14px] font-semibold" style={{ color: C.onSurface, ...body }}>
                   {o.template_slug ?? 'Personalizado'}{' '}
-                  <span className="text-white/30">• {TIER_LABELS[o.tier]}</span>
+                  <span style={{ color: C.onSurfaceVariant }}>· {TIER_LABELS[o.tier]}</span>
                 </span>
-                <span className="text-white/40 text-xs font-bold">{o.contact_name} — {o.contact_email}</span>
-                <span className="font-black text-[#FF8C00]">R$ {Number(o.total_paid).toFixed(2)}</span>
+                <BodyMd className="text-[13px]">
+                  {o.contact_name} — {o.contact_email}
+                </BodyMd>
+                <span
+                  className="text-[15px] font-semibold"
+                  style={{ color: C.primary, ...mono }}
+                >
+                  R$ {Number(o.total_paid).toFixed(2)}
+                </span>
               </summary>
 
-              <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-2 text-sm">
-                  <Info label="ID" value={o.id} />
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-1 text-[14px]">
+                  <Info label="ID" value={o.id} mono />
                   <Info label="Status" value={STATUS_LABELS[o.status as OrderStatus]} />
                   <Info label="Telefone" value={o.contact_phone ?? '-'} />
                   <Info label="Empresa" value={o.company_name ?? '-'} />
-                  <Info label="Setup" value={`R$ ${Number(o.setup_price).toFixed(2)}`} />
-                  <Info label="Mensalidade" value={`R$ ${Number(o.monthly_price).toFixed(2)}/mês`} />
-                  <Info label="Domínio" value={o.domain_years ? `${o.domain_years} ano(s) — R$ ${Number(o.domain_total).toFixed(2)}` : 'Não'} />
-                  <Info label="Desconto" value={o.discount_code ? `${o.discount_code}` : '-'} />
-                  <Info label="IP" value={o.client_ip ?? '-'} />
+                  <Info label="Setup" value={`R$ ${Number(o.setup_price).toFixed(2)}`} mono />
+                  <Info
+                    label="Mensalidade"
+                    value={`R$ ${Number(o.monthly_price).toFixed(2)}/mês`}
+                    mono
+                  />
+                  <Info
+                    label="Domínio"
+                    value={
+                      o.domain_years
+                        ? `${o.domain_years} ano(s) — R$ ${Number(o.domain_total).toFixed(2)}`
+                        : 'Não'
+                    }
+                  />
+                  <Info label="Desconto" value={o.discount_code ?? '-'} />
+                  <Info label="IP" value={o.client_ip ?? '-'} mono />
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-2">Briefing</p>
-                  <pre className="text-[11px] text-white/50 bg-black/40 rounded-2xl p-4 overflow-auto max-h-52">
+                  <span
+                    className="block text-[12px] font-semibold uppercase tracking-[0.2px] mb-2"
+                    style={{ color: C.onSurfaceVariant, ...body }}
+                  >
+                    Briefing
+                  </span>
+                  <pre
+                    className="text-[12px] rounded-[10px] p-4 overflow-auto max-h-52"
+                    style={{
+                      backgroundColor: C.surfaceContainerLow,
+                      border: `1px solid ${C.outlineVariant}`,
+                      color: C.onSurfaceVariant,
+                      ...mono,
+                    }}
+                  >
                     {JSON.stringify(o.briefing, null, 2)}
                   </pre>
 
-                  <form action={updateOrderStatus} className="flex gap-3 mt-5">
+                  <form action={updateOrderStatus} className="flex gap-2 mt-4">
                     <input type="hidden" name="id" value={o.id} />
                     <select
                       name="status"
                       defaultValue={o.status}
-                      className="flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sm outline-none"
+                      className="flex-1 px-3 py-2.5 rounded-[10px] text-[14px] outline-none"
+                      style={{
+                        backgroundColor: C.surfaceContainerLowest,
+                        border: `1px solid ${C.outlineVariant}`,
+                        color: C.onSurface,
+                      }}
                     >
                       {STATUSES.map((s) => (
-                        <option key={s} value={s} className="bg-black">{STATUS_LABELS[s]}</option>
+                        <option key={s} value={s}>
+                          {STATUS_LABELS[s]}
+                        </option>
                       ))}
                     </select>
-                    <button className="px-6 py-3 rounded-xl bg-[#FF8C00] text-black text-[10px] font-black uppercase tracking-widest">
+                    <button
+                      className="px-5 py-2.5 rounded-[10px] text-[13px] font-semibold"
+                      style={{ backgroundColor: C.primary, color: C.onPrimary, ...body }}
+                    >
                       Atualizar
                     </button>
                   </form>
@@ -143,27 +188,19 @@ export default async function AdminOrdersPage({
         </div>
       )}
 
-      {/* Paginação */}
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-3 mt-10">
           {page > 1 && (
-            <Link
-              href={`/admin/pedidos${qs({ page: page - 1 })}`}
-              className="px-5 py-3 rounded-full bg-white/5 border border-white/10 text-[11px] font-black uppercase tracking-widest hover:bg-white/10"
-            >
-              ← Anterior
-            </Link>
+            <PageLink href={`/admin/pedidos${qs({ page: page - 1 })}`}>← Anterior</PageLink>
           )}
-          <span className="text-[11px] font-black uppercase tracking-widest text-white/40">
+          <span
+            className="text-[13px] font-semibold"
+            style={{ color: C.onSurfaceVariant, ...mono }}
+          >
             {page} / {totalPages}
           </span>
           {page < totalPages && (
-            <Link
-              href={`/admin/pedidos${qs({ page: page + 1 })}`}
-              className="px-5 py-3 rounded-full bg-white/5 border border-white/10 text-[11px] font-black uppercase tracking-widest hover:bg-white/10"
-            >
-              Próxima →
-            </Link>
+            <PageLink href={`/admin/pedidos${qs({ page: page + 1 })}`}>Próxima →</PageLink>
           )}
         </div>
       )}
@@ -171,11 +208,63 @@ export default async function AdminOrdersPage({
   );
 }
 
-function Info({ label, value }: { label: string; value: string }) {
+function FilterChip({
+  href,
+  active,
+  children,
+}: {
+  href: string;
+  active: boolean;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex justify-between py-1.5 border-b border-white/5">
-      <span className="text-white/30 font-bold text-xs">{label}</span>
-      <span className="font-bold text-xs text-right break-all">{value}</span>
+    <Link
+      href={href}
+      className="px-3.5 py-1.5 rounded-full text-[12px] font-semibold"
+      style={{
+        backgroundColor: active ? C.primary : C.surfaceContainerLowest,
+        color: active ? C.onPrimary : C.onSurfaceVariant,
+        border: `1px solid ${active ? C.primary : C.outlineVariant}`,
+        ...body,
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
+function PageLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="px-4 py-2.5 rounded-[10px] text-[13px] font-semibold"
+      style={{
+        backgroundColor: C.surfaceContainerLowest,
+        border: `1px solid ${C.outlineVariant}`,
+        color: C.onSurface,
+        ...body,
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
+function Info({ label, value, mono: useMono }: { label: string; value: string; mono?: boolean }) {
+  return (
+    <div
+      className="flex justify-between gap-3 py-2"
+      style={{ borderBottom: `1px solid ${C.outlineVariant}` }}
+    >
+      <span className="text-[13px]" style={{ color: C.onSurfaceVariant, ...body }}>
+        {label}
+      </span>
+      <span
+        className="text-[13px] text-right break-all"
+        style={{ color: C.onSurface, ...(useMono ? mono : body) }}
+      >
+        {value}
+      </span>
     </div>
   );
 }

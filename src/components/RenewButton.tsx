@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { C, body } from '@/components/ui';
 
 export function RenewButton({ projectId }: { projectId: string }) {
   const [loading, setLoading] = useState(false);
@@ -42,11 +43,16 @@ export function RenewButton({ projectId }: { projectId: string }) {
         type="button"
         disabled={loading}
         onClick={go}
-        className="px-5 py-3 rounded-full bg-[#FF8C00] text-black text-[10px] font-black uppercase tracking-widest hover:bg-[#FFD700] disabled:opacity-50"
+        className="px-5 py-2.5 rounded-[10px] text-[13px] font-semibold disabled:opacity-50"
+        style={{ backgroundColor: C.primary, color: C.onPrimary, ...body }}
       >
         {loading ? 'Abrindo pagamento…' : 'Antecipar mensalidade (+30 dias)'}
       </button>
-      {err && <p className="mt-2 text-[11px] font-bold text-red-400">{err}</p>}
+      {err && (
+        <p className="mt-2 text-[12px] font-semibold" style={{ color: C.error, ...body }}>
+          {err}
+        </p>
+      )}
     </div>
   );
 }
