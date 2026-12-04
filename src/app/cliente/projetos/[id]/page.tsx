@@ -1,30 +1,30 @@
-import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { requireUser } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import type { SiteProject } from '@/lib/types';
-import { STATUS_LABELS, MONTHLY_LABELS } from '@/lib/types';
-import {
-  C,
-  HeadlineLg,
-  TitleMd,
-  BodyLg,
-  BodyMd,
-  Chip,
-  Icon,
-  PrimaryBtn,
-  GhostBtn,
-  body,
-  mono,
-} from '@/components/ui';
+import { C, body, mono } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
 
+type StageState = 'done' | 'current' | 'next';
+
+const STATUS_STAGE: Record<string, number> = {
+  aguardando_pagamento: 0,
+  pago: 0,
+  briefing_recebido: 1,
+  em_producao: 3,
+  aguardando_aprovacao: 4,
+  publicado: 5,
+  manutencao: 5,
+};
+
 const STAGES = [
-  { key: 'pago', label: 'Pedido confirmado', icon: 'check_circle' },
-  { key: 'briefing_recebido', label: 'Briefing recebido', icon: 'assignment' },
-  { key: 'em_producao', label: 'Em produção', icon: 'build' },
-  { key: 'publicado', label: 'Publicado', icon: 'public' },
+  { label: 'Briefing recebido' },
+  { label: 'Layout e identidade' },
+  { label: 'Desenvolvimento' },
+  { label: 'Aprovação do cliente' },
+  { label: 'Publicação no ar' },
 ];
 
 export default async function ProjetoDetalhe({
@@ -45,101 +45,200 @@ export default async function ProjetoDetalhe({
   const project = data as SiteProject | null;
   if (!project) notFound();
 
-  const currentStageIdx = STAGES.findIndex((s) => s.key === project.status);
+  const done = STATUS_STAGE[project.status] ?? 0;
+  const stageDate = new Date(project.updated_at).toLocaleDateString('pt-BR');
 
   return (
-    <div className="max-w-4xl">
-      <Link
-        href="/cliente/projetos"
-        className="inline-flex items-center gap-1 text-[13px] font-semibold mb-4"
-        style={{ color: C.onSurfaceVariant, ...body }}
-      >
-        <Icon name="arrow_back" style={{ fontSize: 16 }} /> Meus projetos
-      </Link>
-      <div className="flex items-start justify-between flex-wrap gap-3 mb-6">
-        <div>
-          <HeadlineLg style={{ color: C.onSurface }}>
-            MC-{String(project.id).slice(0, 8)}
-          </HeadlineLg>
-          <BodyLg className="mt-1">Detalhe e etapas do seu projeto.</BodyLg>
+    <div className="flex flex-col gap-8">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/cliente/projetos"
+            aria-label="Voltar"
+            className="p-2 rounded-[8px]"
+            style={{ backgroundColor: C.surfaceContainerLow, color: C.onSurface }}
+          >
+            <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
+              arrow_back
+            </span>
+          </Link>
+          <div>
+            <h1
+              className="text-[20px] leading-[26px]"
+              style={{ color: C.onSurface, fontFamily: '"Alata", sans-serif' }}
+            >
+              Website do seu projeto
+            </h1>
+            <span className="text-[12px]" style={{ color: C.primary, ...mono }}>
+              MC-{String(project.id).slice(0, 3).toUpperCase()}
+            </span>
+          </div>
         </div>
-        <Chip tone="primary">
-          {STATUS_LABELS[project.status as never] ?? project.status}
-        </Chip>
+        {project.status !== 'publicado' && (
+          <Link
+            href={`/cliente/projetos/${project.id}/aprovacao`}
+            className="px-4 py-2 rounded-[8px] text-[13px] font-semibold"
+            style={{ backgroundColor: C.primary, color: C.onPrimary, ...body }}
+          >
+            Aprovar site
+          </Link>
+        )}
       </div>
 
-      <div
-        className="p-6 rounded-[16px] mb-6"
+      {/* Linha do tempo */}
+      <section
+        className="rounded-[12px] p-6 flex flex-col gap-5"
         style={{
           backgroundColor: C.surfaceContainerLowest,
           border: `1px solid ${C.outlineVariant}`,
         }}
       >
-        <TitleMd className="mb-5" style={{ color: C.onSurface }}>
-          Etapas
-        </TitleMd>
-        <ol className="space-y-4">
+        <h2
+          className="text-[20px] leading-[26px]"
+          style={{ color: C.onSurface, fontFamily: '"Alata", sans-serif' }}
+        >
+          Linha do tempo do preparo
+        </h2>
+        <ol className="grid grid-cols-1 md:grid-cols-5 gap-4">
           {STAGES.map((s, i) => {
-            const done = i <= currentStageIdx;
+            const state: StageState = i < done ? 'done' : i === done ? 'current' : 'next';
+            const bg =
+              state === 'done'
+                ? C.successContainer
+                : state === 'current'
+                  ? C.pendingContainer
+                  : C.surfaceContainerLow;
+            const fg =
+              state === 'done'
+                ? C.onSuccessContainer
+                : state === 'current'
+                  ? C.onPendingContainer
+                  : C.onSurfaceVariant;
+            const border = state === 'current' ? `2px solid ${C.primary}` : undefined;
+            const labelTxt =
+              state === 'done'
+                ? `Etapa ${i + 1} · Concluída`
+                : state === 'current'
+                  ? `Etapa ${i + 1} · Atual`
+                  : `Etapa ${i + 1} · Próxima`;
             return (
-              <li key={s.key} className="flex items-start gap-4">
-                <div
-                  className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                  style={{
-                    backgroundColor: done ? C.primary : C.surfaceContainerLow,
-                    color: done ? C.onPrimary : C.onSurfaceVariant,
-                  }}
+              <li
+                key={s.label}
+                className="p-4 rounded-[10px] flex flex-col gap-1"
+                style={{ backgroundColor: bg, color: fg, border }}
+              >
+                <span
+                  className="text-[11px] font-semibold uppercase tracking-[0.2px]"
+                  style={body}
                 >
-                  <Icon name={done ? 'check' : s.icon} style={{ fontSize: 18 }} />
-                </div>
-                <div className="flex-1 pt-1">
-                  <div
-                    className="text-[14px] font-semibold"
-                    style={{ color: done ? C.onSurface : C.onSurfaceVariant, ...body }}
-                  >
-                    {s.label}
-                  </div>
-                </div>
+                  {labelTxt}
+                </span>
+                <strong className="text-[14px] font-semibold" style={body}>
+                  {s.label}
+                </strong>
+                <span className="text-[12px]" style={mono}>
+                  {state === 'current' ? stageDate : state === 'done' ? '—' : 'Aguardando'}
+                </span>
               </li>
             );
           })}
         </ol>
-      </div>
+      </section>
 
-      <div className="grid md:grid-cols-2 gap-4 mb-6">
-        <InfoCard label="Site" value={project.site_url ?? '—'} />
-        <InfoCard
-          label="Mensalidade"
-          value={MONTHLY_LABELS[project.monthly_status] ?? project.monthly_status}
-        />
-        <InfoCard label="Próx. renovação" value={project.next_due_date ?? '—'} />
-        <InfoCard
+      {/* Arquivos + upload */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <article
+          className="lg:col-span-7 rounded-[12px] p-6 flex flex-col gap-4"
+          style={{
+            backgroundColor: C.surfaceContainerLowest,
+            border: `1px solid ${C.outlineVariant}`,
+          }}
+        >
+          <div className="flex items-center justify-between">
+            <h2
+              className="text-[20px] leading-[26px]"
+              style={{ color: C.onSurface, fontFamily: '"Alata", sans-serif' }}
+            >
+              Arquivos enviados
+            </h2>
+            <span
+              className="text-[11px] font-semibold"
+              style={{ color: C.onSurfaceVariant, ...body }}
+            >
+              0 arquivos
+            </span>
+          </div>
+          <p className="text-[13px]" style={{ color: C.onSurfaceVariant, ...body }}>
+            Os arquivos que você e a nossa equipe compartilharem aparecem aqui.
+          </p>
+        </article>
+
+        <article
+          className="lg:col-span-5 rounded-[12px] p-6 flex flex-col gap-4"
+          style={{
+            backgroundColor: C.surfaceContainerLowest,
+            border: `1px solid ${C.outlineVariant}`,
+          }}
+        >
+          <h2
+            className="text-[20px] leading-[26px]"
+            style={{ color: C.onSurface, fontFamily: '"Alata", sans-serif' }}
+          >
+            Enviar novo material
+          </h2>
+          <div
+            className="rounded-[10px] p-5 text-center flex flex-col items-center gap-2"
+            style={{
+              backgroundColor: C.surfaceContainerLow,
+              border: `2px dashed ${C.outline}`,
+            }}
+          >
+            <span
+              className="material-symbols-outlined"
+              style={{ fontSize: 32, color: C.primary }}
+            >
+              cloud_upload
+            </span>
+            <span
+              className="text-[14px] font-semibold"
+              style={{ color: C.onSurface, ...body }}
+            >
+              Arraste fotos ou documentos
+            </span>
+            <span
+              className="text-[12px]"
+              style={{ color: C.onSurfaceVariant, ...body }}
+            >
+              Ou peça na conversa de suporte.
+            </span>
+          </div>
+        </article>
+      </section>
+
+      {/* Site info */}
+      <section
+        className="rounded-[12px] p-6 grid grid-cols-1 md:grid-cols-3 gap-3"
+        style={{
+          backgroundColor: C.surfaceContainerLowest,
+          border: `1px solid ${C.outlineVariant}`,
+        }}
+      >
+        <InfoBox label="Site" value={project.site_url ?? '—'} />
+        <InfoBox label="Próximo vencimento" value={project.next_due_date ?? '—'} />
+        <InfoBox
           label="Atualizado em"
           value={new Date(project.updated_at).toLocaleDateString('pt-BR')}
         />
-      </div>
-
-      <div className="flex gap-3 flex-wrap">
-        {project.status !== 'publicado' && (
-          <PrimaryBtn href={`/cliente/projetos/${project.id}/aprovacao`} icon="rate_review">
-            Aprovar entrega
-          </PrimaryBtn>
-        )}
-        <GhostBtn href="/cliente/solicitacoes">Pedir ajuste</GhostBtn>
-        <GhostBtn href="/cliente/suporte">Falar com suporte</GhostBtn>
-      </div>
+      </section>
     </div>
   );
 }
 
-function InfoCard({ label, value }: { label: string; value: string }) {
+function InfoBox({ label, value }: { label: string; value: string }) {
   return (
     <div
-      className="p-4 rounded-[14px]"
-      style={{
-        backgroundColor: C.surfaceContainerLowest,
-        border: `1px solid ${C.outlineVariant}`,
-      }}
+      className="p-3.5 rounded-[10px]"
+      style={{ backgroundColor: C.surfaceContainerLow }}
     >
       <span
         className="block text-[11px] font-semibold uppercase tracking-[0.2px]"
@@ -147,9 +246,17 @@ function InfoCard({ label, value }: { label: string; value: string }) {
       >
         {label}
       </span>
-      <div className="mt-1 text-[15px]" style={{ color: C.onSurface, ...mono, fontWeight: 600 }}>
+      <span
+        className="text-[13px]"
+        style={{
+          color: C.onSurface,
+          ...mono,
+          fontWeight: 600,
+          wordBreak: 'break-all',
+        }}
+      >
         {value}
-      </div>
+      </span>
     </div>
   );
 }

@@ -1,16 +1,7 @@
-import Link from 'next/link';
 import { siteConfig } from '@/lib/site-config';
-import {
-  C,
-  HeadlineLg,
-  TitleMd,
-  BodyLg,
-  BodyMd,
-  Icon,
-  PrimaryBtn,
-  GhostBtn,
-  body,
-} from '@/components/ui';
+import { C, body, mono } from '@/components/ui';
+
+export const dynamic = 'force-dynamic';
 
 const WA_LINK = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
   'Olá! Preciso de suporte com meu projeto.',
@@ -18,73 +9,118 @@ const WA_LINK = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
 
 export default function Suporte() {
   return (
-    <div className="max-w-3xl">
-      <HeadlineLg className="mb-2" style={{ color: C.onSurface }}>
-        Suporte
-      </HeadlineLg>
-      <BodyLg className="mb-8">
-        Escolha o canal mais rápido pra sua situação.
-      </BodyLg>
+    <div className="flex flex-col gap-6">
+      <h1
+        className="text-[20px] leading-[26px]"
+        style={{ color: C.onSurface, fontFamily: '"Alata", sans-serif' }}
+      >
+        Central de suporte
+      </h1>
 
-      <div className="grid md:grid-cols-2 gap-4 mb-8">
-        <div
-          className="p-6 rounded-[16px]"
-          style={{
-            backgroundColor: C.surfaceContainerLowest,
-            border: `1px solid ${C.outlineVariant}`,
-          }}
-        >
-          <Icon name="chat" style={{ fontSize: 26, color: C.primary }} />
-          <TitleMd className="mt-3 mb-2" style={{ color: C.onSurface }}>
-            WhatsApp (mais rápido)
-          </TitleMd>
-          <BodyMd className="mb-5">
-            Resposta em horário comercial, segunda a sexta.
-          </BodyMd>
-          <PrimaryBtn href={WA_LINK} icon="arrow_forward">
-            Abrir conversa
-          </PrimaryBtn>
-        </div>
+      {/* Canais */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <Channel
+          label="WhatsApp"
+          value="+55 (83) 99653-2203"
+          sub="Atendimento por mensagem em horário comercial"
+          href={WA_LINK}
+          external
+        />
+        <Channel
+          label="E-mail"
+          value={siteConfig.email}
+          sub="Retorno organizado com histórico do chamado"
+          href={`mailto:${siteConfig.email}`}
+        />
+        <Channel
+          label="Instagram"
+          value="@marmitacode"
+          sub="Mensagens diretas e atualizações da plataforma"
+          href="https://instagram.com/marmitacode"
+          external
+        />
+      </section>
 
-        <div
-          className="p-6 rounded-[16px]"
-          style={{
-            backgroundColor: C.surfaceContainerLowest,
-            border: `1px solid ${C.outlineVariant}`,
-          }}
-        >
-          <Icon name="mail" style={{ fontSize: 26, color: C.primary }} />
-          <TitleMd className="mt-3 mb-2" style={{ color: C.onSurface }}>
-            E-mail
-          </TitleMd>
-          <BodyMd className="mb-5">
-            Pra assuntos mais longos ou com anexos.
-          </BodyMd>
-          <GhostBtn href={`mailto:${siteConfig.email}`}>Enviar e-mail</GhostBtn>
-        </div>
-      </div>
-
-      <div
-        className="p-6 rounded-[16px]"
+      {/* Chamados */}
+      <section
+        className="rounded-[12px] p-6 flex flex-col gap-4"
         style={{
           backgroundColor: C.surfaceContainerLowest,
           border: `1px solid ${C.outlineVariant}`,
         }}
       >
-        <TitleMd className="mb-2" style={{ color: C.onSurface }}>
-          Antes de pedir ajuda
-        </TitleMd>
-        <BodyMd className="mb-4">
-          Veja se sua dúvida já está respondida nas perguntas frequentes.
-        </BodyMd>
-        <Link
-          href="/faq"
-          className="inline-flex items-center gap-1 text-[14px] font-semibold"
-          style={{ color: C.primary, ...body }}
+        <div className="flex items-center justify-between">
+          <h2
+            className="text-[20px] leading-[26px]"
+            style={{ color: C.onSurface, fontFamily: '"Alata", sans-serif' }}
+          >
+            Meus chamados
+          </h2>
+          <span
+            className="px-3 py-1 rounded-full text-[11px] font-semibold"
+            style={{
+              backgroundColor: C.surfaceContainerLow,
+              color: C.onSurfaceVariant,
+              ...body,
+            }}
+          >
+            0 ativos
+          </span>
+        </div>
+        <p
+          className="text-[13px]"
+          style={{ color: C.onSurfaceVariant, ...body }}
         >
-          Ver FAQ <Icon name="arrow_forward" style={{ fontSize: 16 }} />
-        </Link>
-      </div>
+          Nenhum chamado em aberto. Abra uma solicitação pelo menu Solicitações ou pelos canais
+          acima.
+        </p>
+      </section>
     </div>
+  );
+}
+
+function Channel({
+  label,
+  value,
+  sub,
+  href,
+  external,
+}: {
+  label: string;
+  value: string;
+  sub: string;
+  href: string;
+  external?: boolean;
+}) {
+  return (
+    <a
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      className="rounded-[12px] p-5 flex flex-col gap-1 transition-colors"
+      style={{
+        backgroundColor: C.surfaceContainerLowest,
+        border: `1px solid ${C.outlineVariant}`,
+      }}
+    >
+      <span
+        className="text-[11px] font-semibold uppercase tracking-[0.2px]"
+        style={{ color: C.primary, ...body }}
+      >
+        {label}
+      </span>
+      <strong
+        className="text-[16px] font-semibold"
+        style={{ color: C.onSurface, ...body }}
+      >
+        {value}
+      </strong>
+      <span
+        className="text-[12px]"
+        style={{ color: C.onSurfaceVariant, ...body }}
+      >
+        {sub}
+      </span>
+    </a>
   );
 }

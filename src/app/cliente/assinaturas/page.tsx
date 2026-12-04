@@ -1,21 +1,19 @@
+import Link from 'next/link';
 import { requireUser } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import type { SiteProject } from '@/lib/types';
-import { MONTHLY_LABELS, STATUS_LABELS } from '@/lib/types';
 import { RenewButton } from '@/components/RenewButton';
-import {
-  C,
-  HeadlineLg,
-  TitleMd,
-  BodyLg,
-  BodyMd,
-  Chip,
-  Icon,
-  body,
-  mono,
-} from '@/components/ui';
+import { C, body, mono } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
+
+function daysUntil(iso: string | null): number | null {
+  if (!iso) return null;
+  const due = new Date(iso + 'T00:00:00Z').getTime();
+  const today = new Date();
+  today.setUTCHours(0, 0, 0, 0);
+  return Math.round((due - today.getTime()) / 86400000);
+}
 
 export default async function Assinaturas() {
   const user = await requireUser();
@@ -28,13 +26,13 @@ export default async function Assinaturas() {
   const projects = (data ?? []) as SiteProject[];
 
   return (
-    <div className="max-w-4xl">
-      <HeadlineLg className="mb-2" style={{ color: C.onSurface }}>
-        Assinaturas e renovações
-      </HeadlineLg>
-      <BodyLg className="mb-8">
-        A renovação mensal é pré-paga em R$ 47,90. Você antecipa quando quiser.
-      </BodyLg>
+    <div className="flex flex-col gap-6">
+      <h1
+        className="text-[20px] leading-[26px]"
+        style={{ color: C.onSurface, fontFamily: '"Alata", sans-serif' }}
+      >
+        Assinaturas e renovação
+      </h1>
 
       {projects.length === 0 ? (
         <div
@@ -44,57 +42,121 @@ export default async function Assinaturas() {
             border: `1px dashed ${C.outlineVariant}`,
           }}
         >
-          <Icon name="card_membership" style={{ fontSize: 40, color: C.onSurfaceVariant }} />
-          <TitleMd className="mt-3 mb-2" style={{ color: C.onSurface }}>
-            Nenhuma assinatura
-          </TitleMd>
-          <BodyMd>Suas assinaturas aparecem aqui após o primeiro projeto publicado.</BodyMd>
+          <p className="text-[13px]" style={{ color: C.onSurfaceVariant, ...body }}>
+            Você ainda não tem assinaturas.
+          </p>
         </div>
       ) : (
-        <div className="space-y-4">
-          {projects.map((p) => (
-            <div
+        projects.map((p) => {
+          const remaining = daysUntil(p.next_due_date);
+          return (
+            <article
               key={p.id}
-              className="p-6 rounded-[16px]"
+              className="rounded-[12px] p-6 flex flex-col gap-5"
               style={{
                 backgroundColor: C.surfaceContainerLowest,
                 border: `1px solid ${C.outlineVariant}`,
               }}
             >
-              <div className="flex items-start justify-between flex-wrap gap-3 mb-4">
+              <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <TitleMd style={{ color: C.onSurface }}>
-                    MC-{String(p.id).slice(0, 8)}
-                  </TitleMd>
-                  <div className="text-[13px] mt-1" style={{ color: C.onSurfaceVariant, ...mono }}>
-                    {p.site_url ?? 'sem domínio'}
-                  </div>
+                  <span
+                    className="text-[12px]"
+                    style={{ color: C.primary, ...mono }}
+                  >
+                    ASS-{String(p.id).slice(0, 3).toUpperCase()} · Projeto MC-{String(p.id).slice(0, 3).toUpperCase()}
+                  </span>
+                  <h2
+                    className="text-[24px] leading-[30px]"
+                    style={{ color: C.onSurface, fontFamily: '"Alata", sans-serif' }}
+                  >
+                    Website do seu projeto
+                  </h2>
                 </div>
-                <div className="flex gap-2 flex-wrap">
-                  <Chip tone="primary">{STATUS_LABELS[p.status as never] ?? p.status}</Chip>
-                  <Chip tone="primary">
-                    {MONTHLY_LABELS[p.monthly_status] ?? p.monthly_status}
-                  </Chip>
-                </div>
+                <span
+                  className="px-3 py-1 rounded-full text-[11px] font-semibold"
+                  style={{
+                    backgroundColor:
+                      p.monthly_status === 'ativo'
+                        ? C.successContainer
+                        : C.pendingContainer,
+                    color:
+                      p.monthly_status === 'ativo'
+                        ? C.onSuccessContainer
+                        : C.onPendingContainer,
+                    ...body,
+                  }}
+                >
+                  {p.monthly_status === 'ativo' ? 'Ativa' : p.monthly_status}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                <InfoBox label="Mensalidade" value="R$ 47,90" />
+                <InfoBox label="Próximo vencimento" value={p.next_due_date ?? '—'} />
+                <InfoBox
+                  label="Dias restantes"
+                  value={remaining !== null ? `${Math.max(0, remaining)} dias` : '—'}
+                  valueColor={C.success}
+                />
+                <InfoBox label="Modelo de cobrança" value="Pré-paga manual" />
               </div>
 
               <div
-                className="flex items-baseline gap-2"
-                style={{ color: C.onSurface, ...body }}
+                className="p-4 rounded-[10px] flex flex-wrap items-center justify-between gap-4"
+                style={{
+                  backgroundColor: C.brandCream,
+                  border: `1px solid ${C.outlineVariant}`,
+                }}
               >
-                <span className="text-[12px]" style={{ color: C.onSurfaceVariant }}>
-                  Próxima renovação:
-                </span>
-                <span style={{ ...mono, fontWeight: 600 }}>
-                  {p.next_due_date ?? '—'}
-                </span>
+                <p
+                  className="text-[13px] max-w-xl"
+                  style={{ color: C.onSurface, ...body }}
+                >
+                  A renovação mensal é iniciada manualmente por você no portal, sem débito
+                  automático. Após vencer, há 7 dias de tolerância com lembretes diários por
+                  WhatsApp, e-mail ou Instagram.
+                </p>
+                <RenewButton projectId={p.id} />
               </div>
-
-              <RenewButton projectId={p.id} />
-            </div>
-          ))}
-        </div>
+            </article>
+          );
+        })
       )}
+    </div>
+  );
+}
+
+function InfoBox({
+  label,
+  value,
+  valueColor,
+}: {
+  label: string;
+  value: string;
+  valueColor?: string;
+}) {
+  return (
+    <div
+      className="p-4 rounded-[10px]"
+      style={{ backgroundColor: C.surfaceContainerLow }}
+    >
+      <span
+        className="block text-[11px] font-semibold uppercase tracking-[0.2px]"
+        style={{ color: C.onSurfaceVariant, ...body }}
+      >
+        {label}
+      </span>
+      <span
+        className="text-[16px]"
+        style={{
+          color: valueColor ?? C.onSurface,
+          ...mono,
+          fontWeight: 600,
+        }}
+      >
+        {value}
+      </span>
     </div>
   );
 }
