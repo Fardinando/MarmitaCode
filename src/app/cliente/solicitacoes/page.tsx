@@ -1,15 +1,45 @@
+import { requireUser } from '@/lib/auth';
+import { createClient } from '@/lib/supabase/server';
 import {
   C,
   HeadlineLg,
   TitleMd,
   BodyLg,
   BodyMd,
+  Chip,
   Icon,
   PrimaryBtn,
   body,
+  mono,
 } from '@/components/ui';
 
-export default function Solicitacoes() {
+export const dynamic = 'force-dynamic';
+
+type Req = {
+  id: string;
+  title: string;
+  description: string;
+  status: string;
+  created_at: string;
+};
+
+const STATUS_LABEL: Record<string, string> = {
+  aberta: 'Aberta',
+  em_analise: 'Em análise',
+  em_execucao: 'Em execução',
+  concluida: 'Concluída',
+  recusada: 'Recusada',
+};
+
+export default async function Solicitacoes() {
+  const user = await requireUser();
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from('client_requests')
+    .select('id, title, description, status, created_at')
+    .eq('client_id', user.id)
+    .order('created_at', { ascending: false });
+  const rows = (data ?? []) as Req[];
   return (
     <div className="max-w-3xl">
       <HeadlineLg className="mb-2" style={{ color: C.onSurface }}>
@@ -76,16 +106,45 @@ export default function Solicitacoes() {
         </form>
       </div>
 
-      <div
-        className="p-6 rounded-[16px] text-center"
-        style={{
-          backgroundColor: C.surfaceContainerLowest,
-          border: `1px dashed ${C.outlineVariant}`,
-        }}
-      >
-        <Icon name="inbox" style={{ fontSize: 36, color: C.onSurfaceVariant }} />
-        <BodyMd className="mt-2">Suas solicitações anteriores aparecerão aqui.</BodyMd>
-      </div>
+      <TitleMd className="mb-3" style={{ color: C.onSurface }}>
+        Suas solicitações
+      </TitleMd>
+      {rows.length === 0 ? (
+        <div
+          className="p-6 rounded-[16px] text-center"
+          style={{
+            backgroundColor: C.surfaceContainerLowest,
+            border: `1px dashed ${C.outlineVariant}`,
+          }}
+        >
+          <Icon name="inbox" style={{ fontSize: 36, color: C.onSurfaceVariant }} />
+          <BodyMd className="mt-2">Nenhuma solicitação ainda.</BodyMd>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {rows.map((r) => (
+            <div
+              key={r.id}
+              className="p-5 rounded-[14px]"
+              style={{
+                backgroundColor: C.surfaceContainerLowest,
+                border: `1px solid ${C.outlineVariant}`,
+              }}
+            >
+              <div className="flex items-start justify-between gap-3 flex-wrap mb-2">
+                <TitleMd className="!text-[15px]" style={{ color: C.onSurface }}>
+                  {r.title}
+                </TitleMd>
+                <Chip tone="primary">{STATUS_LABEL[r.status] ?? r.status}</Chip>
+              </div>
+              <BodyMd className="mb-2">{r.description}</BodyMd>
+              <div className="text-[12px]" style={{ color: C.onSurfaceVariant, ...mono }}>
+                {new Date(r.created_at).toLocaleString('pt-BR')}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
