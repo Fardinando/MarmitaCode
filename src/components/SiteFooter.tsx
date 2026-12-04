@@ -1,109 +1,114 @@
 import Link from 'next/link';
+import { Logo } from '@/components/Logo';
+import { C, body, Icon } from '@/components/ui';
 import { siteConfig } from '@/lib/site-config';
-import { C, serif, sans } from '@/components/ui';
+
+const linkCls =
+  'text-[14px] leading-[22px] transition-colors duration-[120ms]';
 
 export function SiteFooter() {
   return (
     <footer
-      className="mt-24"
       style={{
-        borderTop: `1px solid ${C.border}`,
-        backgroundColor: C.bg,
+        backgroundColor: C.inverseSurface,
+        color: C.inverseOnSurface,
+        borderTop: `1px solid ${C.outline}`,
       }}
     >
-      <div className="max-w-7xl mx-auto px-6 py-20 grid gap-14 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
-        <div>
-          <div
-            className="text-2xl"
-            style={{ ...serif, fontWeight: 500, color: C.text }}
-          >
-            Marmita<em style={{ color: C.accent, fontStyle: 'italic' }}>Code</em>
+      <div className="max-w-7xl mx-auto px-4 md:px-6 py-14 md:py-16">
+        <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+          <div className="flex flex-col gap-4">
+            <Logo variant="light" />
+            <p
+              className="text-[14px] leading-[22px] max-w-[36ch]"
+              style={{ ...body, color: '#C9CBD1' }}
+            >
+              Website as a Service para pequenos negócios: taxa inicial
+              transparente, mensalidade pré-paga fixa e portal do cliente pra
+              acompanhar cada etapa.
+            </p>
           </div>
-          <p
-            className="mt-5 text-base leading-relaxed max-w-sm"
-            style={{ color: C.textMuted, ...serif, fontStyle: 'italic' }}
-          >
-            {siteConfig.description}
-          </p>
-          <p
-            className="mt-6 text-sm"
-            style={{ color: C.textFaint, ...sans }}
-          >
-            João Pessoa, PB · Brasil
-          </p>
+
+          <FooterCol
+            title="Produto"
+            items={[
+              { href: '/planos', label: 'Planos' },
+              { href: '/servicos', label: 'Serviços' },
+              { href: '/cases', label: 'Portfólio' },
+              { href: '/orcamento', label: 'Solicitar orçamento' },
+            ]}
+          />
+          <FooterCol
+            title="Empresa"
+            items={[
+              { href: '/sobre', label: 'Sobre' },
+              { href: '/contato', label: 'Contato' },
+              { href: '/fora-do-cardapio', label: 'Fora do cardápio' },
+            ]}
+          />
+          <FooterCol
+            title="Legal"
+            items={[
+              { href: '/termos', label: 'Termos de uso' },
+              { href: '/privacidade', label: 'Privacidade' },
+              { href: '/cookies', label: 'Cookies' },
+            ]}
+          />
         </div>
 
-        <FooterCol title="Produto">
-          <FooterLink href="/templates">Templates</FooterLink>
-          <FooterLink href="/cases">Cases</FooterLink>
-          <FooterLink href="/fora-do-cardapio">Fora do cardápio</FooterLink>
-          <FooterLink href="/planos">Planos</FooterLink>
-        </FooterCol>
-
-        <FooterCol title="Conta">
-          <FooterLink href="/login">Entrar</FooterLink>
-          <FooterLink href="/conta">Minha conta</FooterLink>
-        </FooterCol>
-
-        <FooterCol title="Contato">
-          <FooterLink href="/termos">Termos de uso</FooterLink>
-          <FooterLink href="/privacidade">Privacidade (LGPD)</FooterLink>
-          <a
-            href={`https://wa.me/${siteConfig.whatsapp}`}
-            target="_blank"
-            rel="noreferrer"
-            className="text-base hover:opacity-100 transition-opacity"
-            style={{ color: C.textMuted, ...serif, fontStyle: 'italic' }}
-          >
-            WhatsApp
-          </a>
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="text-base hover:opacity-100 transition-opacity"
-            style={{ color: C.textMuted, ...serif, fontStyle: 'italic' }}
-          >
-            E-mail
-          </a>
-        </FooterCol>
-      </div>
-
-      <div style={{ borderTop: `1px solid ${C.border}` }}>
         <div
-          className="max-w-7xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-sm"
-          style={{ ...serif, color: C.textFaint, fontStyle: 'italic' }}
+          className="mt-12 pt-6 flex flex-wrap items-center justify-between gap-4"
+          style={{ borderTop: `1px solid rgba(245,246,248,0.12)` }}
         >
-          <span>
-            © {new Date().getFullYear()} {siteConfig.company.legalName}.
-          </span>
-          <span>Servido direto da cozinha, com carinho.</span>
+          <p className="text-[12px]" style={{ ...body, color: '#9A9DA5' }}>
+            © {new Date().getFullYear()} {siteConfig.name}. Todos os direitos reservados.
+          </p>
+          <a
+            href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
+              'Olá! Vim do site da Marmita Code.',
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-[14px] font-semibold"
+            style={{ color: C.brandCaramel, ...body }}
+          >
+            <Icon name="chat" style={{ fontSize: 18 }} />
+            Falar no WhatsApp
+          </a>
         </div>
       </div>
     </footer>
   );
 }
 
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterCol({
+  title,
+  items,
+}: {
+  title: string;
+  items: { href: string; label: string }[];
+}) {
   return (
-    <div>
-      <div
-        className="text-xs tracking-[0.2em] uppercase mb-5"
-        style={{ color: C.textFaint, ...sans, fontWeight: 700 }}
+    <div className="flex flex-col gap-3">
+      <h4
+        className="text-[12px] font-semibold uppercase tracking-[0.2px]"
+        style={{ ...body, color: '#9A9DA5' }}
       >
         {title}
-      </div>
-      <div className="flex flex-col gap-3">{children}</div>
+      </h4>
+      <ul className="flex flex-col gap-2">
+        {items.map((it) => (
+          <li key={it.href}>
+            <Link
+              href={it.href}
+              className={linkCls}
+              style={{ ...body, color: '#DCDFE6' }}
+            >
+              {it.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
-  );
-}
-
-function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="text-base hover:text-[#F5EFE4] transition-colors"
-      style={{ color: C.textMuted, ...serif, fontStyle: 'italic' }}
-    >
-      {children}
-    </Link>
   );
 }

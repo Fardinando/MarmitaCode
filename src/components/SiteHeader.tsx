@@ -2,91 +2,80 @@ import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { getProfile } from '@/lib/auth';
 import { signOut } from '@/app/login/actions';
-import { C, serif } from '@/components/ui';
+import { C, body, Icon, PrimaryBtn } from '@/components/ui';
+
+const NAV = [
+  { href: '/', label: 'Início' },
+  { href: '/servicos', label: 'Serviços' },
+  { href: '/cases', label: 'Portfólio' },
+  { href: '/planos', label: 'Planos' },
+  { href: '/sobre', label: 'Sobre' },
+  { href: '/contato', label: 'Contato' },
+];
 
 export async function SiteHeader() {
   const profile = await getProfile();
 
   return (
     <header
-      className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl"
+      className="fixed top-0 inset-x-0 z-50"
       style={{
-        backgroundColor: 'rgba(11,9,8,0.72)',
-        borderBottom: `1px solid ${C.border}`,
+        backgroundColor: C.surfaceContainerLowest,
+        borderBottom: `1px solid ${C.outlineVariant}`,
       }}
     >
-      <div className="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
-        <Link href="/" className="shrink min-w-0">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+        <Link href="/" className="shrink-0" aria-label="Marmita Code — início">
           <Logo />
         </Link>
 
         <nav
-          className="hidden lg:flex items-center gap-7 text-sm"
-          style={{ ...serif, color: C.textMuted, fontStyle: 'italic' }}
+          className="hidden lg:flex items-center gap-6"
+          aria-label="Navegação principal"
+          style={body}
         >
-          <Link href="/templates" className="hover:text-[#F5EFE4] transition-colors">Templates</Link>
-          <Link href="/cases" className="hover:text-[#F5EFE4] transition-colors">Cases</Link>
-          <Link
-            href="/planos"
-            className="group relative inline-flex items-center gap-2 px-4 py-2 rounded-full transition-all"
-            style={{
-              backgroundColor: 'rgba(249,115,22,0.12)',
-              border: `1px solid ${C.accent}`,
-              color: C.text,
-              fontStyle: 'italic',
-              boxShadow: '0 6px 24px -10px rgba(249,115,22,0.6)',
-            }}
-          >
-            <span
-              className="w-1.5 h-1.5 rounded-full"
-              style={{ backgroundColor: C.accent, boxShadow: `0 0 10px ${C.accent}` }}
-            />
-            Planos
-            <span
-              className="text-[9px] not-italic font-black uppercase tracking-widest px-2 py-0.5 rounded-full"
-              style={{ backgroundColor: C.accent, color: '#1A0E00' }}
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-[14px] font-semibold tracking-[0.1px] transition-colors duration-[120ms]"
+              style={{ color: C.onSurfaceVariant }}
             >
-              comprar
-            </span>
-          </Link>
-          <Link
-            href="/fora-do-cardapio"
-            className="hover:text-[#F5EFE4] transition-colors"
-          >
-            Fora do cardápio
-          </Link>
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-3 md:gap-5 shrink-0">
+        <div className="hidden lg:flex items-center gap-3">
           {profile ? (
             <>
               {profile.role === 'admin' && (
                 <Link
                   href="/admin"
-                  className="hidden sm:inline text-xs tracking-wide"
-                  style={{ color: C.accent, ...serif, fontStyle: 'italic' }}
+                  className="text-[14px] font-semibold px-3 py-2 rounded-[8px] transition-colors duration-[120ms]"
+                  style={{ color: C.primary, ...body }}
                 >
-                  admin
+                  Painel admin
                 </Link>
               )}
               <Link
                 href="/conta"
-                className="text-sm hover:text-[#F5EFE4] transition-colors"
-                style={{ color: C.textMuted, ...serif, fontStyle: 'italic' }}
+                className="text-[14px] font-semibold px-3 py-2 rounded-[8px] transition-colors duration-[120ms]"
+                style={{ color: C.onSurface, ...body }}
               >
-                minha conta
+                Minha conta
               </Link>
               <form action={signOut}>
                 <button
-                  className="px-4 py-2 text-xs transition-colors rounded-full"
+                  className="text-[14px] font-semibold px-4 py-2 rounded-[8px] transition-colors duration-[120ms]"
                   style={{
-                    color: C.text,
-                    border: `1px solid ${C.border}`,
-                    ...serif,
-                    fontStyle: 'italic',
+                    color: C.onSurface,
+                    border: `1px solid ${C.outlineVariant}`,
+                    backgroundColor: C.surfaceContainerLow,
+                    ...body,
                   }}
                 >
-                  sair
+                  Sair
                 </button>
               </form>
             </>
@@ -94,25 +83,73 @@ export async function SiteHeader() {
             <>
               <Link
                 href="/login"
-                className="hidden sm:inline text-sm hover:text-[#F5EFE4] transition-colors"
-                style={{ color: C.textMuted, ...serif, fontStyle: 'italic' }}
+                className="text-[14px] font-semibold px-4 py-2 rounded-[8px] transition-colors duration-[120ms]"
+                style={{ color: C.onSurface, ...body }}
               >
-                entrar
+                Entrar
               </Link>
-              <Link
-                href="/planos"
-                className="lg:hidden px-5 py-2.5 text-xs font-semibold whitespace-nowrap transition-transform hover:translate-x-0.5 rounded-full"
-                style={{
-                  backgroundColor: C.accent,
-                  color: '#1A0E00',
-                  letterSpacing: '0.01em',
-                }}
-              >
-                Ver planos
-              </Link>
+              <PrimaryBtn href="/orcamento">Solicitar orçamento</PrimaryBtn>
             </>
           )}
         </div>
+
+        <details className="lg:hidden relative">
+          <summary
+            className="list-none inline-flex items-center justify-center w-10 h-10 rounded-[8px] cursor-pointer"
+            style={{
+              backgroundColor: C.surfaceContainerLow,
+              color: C.onSurface,
+            }}
+            aria-label="Abrir menu"
+          >
+            <Icon name="menu" style={{ fontSize: 24 }} />
+          </summary>
+          <div
+            className="absolute right-0 top-12 w-64 rounded-[12px] p-3 flex flex-col gap-1"
+            style={{
+              backgroundColor: C.surfaceContainerLowest,
+              border: `1px solid ${C.outlineVariant}`,
+              boxShadow: '0 12px 40px rgba(11,12,14,0.14)',
+            }}
+          >
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-3 py-2 rounded-[8px] text-[14px] font-semibold"
+                style={{ color: C.onSurface, ...body }}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="mt-2 pt-3 flex flex-col gap-2" style={{ borderTop: `1px solid ${C.outlineVariant}` }}>
+              {profile ? (
+                <Link
+                  href="/conta"
+                  className="px-3 py-2 rounded-[8px] text-[14px] font-semibold text-center"
+                  style={{ color: C.onSurface, border: `1px solid ${C.outlineVariant}` }}
+                >
+                  Minha conta
+                </Link>
+              ) : (
+                <Link
+                  href="/login"
+                  className="px-3 py-2 rounded-[8px] text-[14px] font-semibold text-center"
+                  style={{ color: C.onSurface, border: `1px solid ${C.outlineVariant}` }}
+                >
+                  Entrar
+                </Link>
+              )}
+              <Link
+                href="/orcamento"
+                className="px-3 py-2 rounded-[8px] text-[14px] font-semibold text-center"
+                style={{ backgroundColor: C.primary, color: C.onPrimary }}
+              >
+                Solicitar orçamento
+              </Link>
+            </div>
+          </div>
+        </details>
       </div>
     </header>
   );

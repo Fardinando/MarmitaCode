@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
+import { Alata, Instrument_Sans, Spline_Sans_Mono } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -9,38 +9,46 @@ import { siteConfig } from "@/lib/site-config";
 
 const CLARITY_PROJECT_ID = "zb7r4lb2wt";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const alata = Alata({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  weight: ["400"],
+  variable: "--font-alata",
+  display: "swap",
 });
 
-const fraunces = Fraunces({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  axes: ["SOFT", "WONK", "opsz"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-instrument-sans",
+  display: "swap",
+});
+
+const splineSansMono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-spline-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    default: `${siteConfig.name} — Sites que vendem. Solução entregue quentinha.`,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description:
+    "Sites profissionais no modelo Website as a Service (WaaS): contratação inicial transparente, mensalidade pré-paga fixa e portal do cliente pra acompanhar cada etapa.",
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
   keywords: [
-    "sites prontos",
-    "desenvolvimento de sites",
-    "sites para pequenas empresas",
-    "templates de site",
     "sites profissionais",
+    "website as a service",
+    "waas",
+    "sites para pequenas empresas",
     "criação de site",
-    "site barato",
-    "landing page",
-    "site com domínio próprio",
+    "site com mensalidade",
     "MarmitaCode",
   ],
   openGraph: {
@@ -48,13 +56,15 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    title: `${siteConfig.name} — Sites que vendem.`,
+    description:
+      "Website as a Service para pequenos negócios: taxa inicial transparente, mensalidade pré-paga de R$ 47,90 e portal do cliente pra acompanhar seu projeto.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    title: `${siteConfig.name} — Sites que vendem.`,
+    description:
+      "Website as a Service para pequenos negócios: taxa inicial transparente, mensalidade pré-paga de R$ 47,90.",
   },
   robots: {
     index: true,
@@ -66,13 +76,11 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: siteConfig.url,
-  },
+  alternates: { canonical: siteConfig.url },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#F8F9FA",
   width: "device-width",
   initialScale: 1,
 };
@@ -83,10 +91,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-br" className={`${plusJakarta.variable} ${fraunces.variable}`}>
+    <html
+      lang="pt-BR"
+      className={`${alata.variable} ${instrumentSans.variable} ${splineSansMono.variable}`}
+    >
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block"
+          rel="stylesheet"
+        />
+      </head>
       <body className="antialiased">
         <SiteHeader />
-        <div className="pt-16 md:pt-20">{children}</div>
+        <div className="pt-16">{children}</div>
         <SiteFooter />
         <Analytics />
         <Script id="ms-clarity" strategy="afterInteractive">

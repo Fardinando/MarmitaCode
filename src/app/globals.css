@@ -1,58 +1,120 @@
 @import "tailwindcss";
 
+/* ──────────────────────────────────────────────────────────────
+   Marmita Code — Design System WaaS (light)
+   Tokens oficiais da logomarca, WCAG AA.
+   ────────────────────────────────────────────────────────────── */
 @theme {
-  --color-brand-orange: #FF8C00;
-  --color-brand-yellow: #FFD700;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  /* Brand base */
+  --color-brand-orange: #FF7A00;
+  --color-brand-cream: #FFF6E6;
+  --color-brand-charcoal: #0B0C0E;
+  --color-brand-caramel: #FFB800;
+  --color-brand-green: #3E6B48;
+
+  /* Semantic roles */
+  --color-primary: #B84B00;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #FF7A00;
+  --color-on-primary-container: #0B0C0E;
+  --color-secondary: #8A5A00;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FFE6A6;
+  --color-on-secondary-container: #2B1900;
+  --color-tertiary: #3E6B48;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #D2EED7;
+  --color-on-tertiary-container: #112A17;
+
+  /* Surfaces */
+  --color-background: #F8F9FA;
+  --color-on-background: #0B0C0E;
+  --color-surface: #F8F9FA;
+  --color-surface-dim: #D8DCE2;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F3F4F6;
+  --color-surface-container: #ECEEF2;
+  --color-surface-container-high: #E4E6EB;
+  --color-surface-container-highest: #DCDFE6;
+  --color-on-surface: #0B0C0E;
+  --color-surface-variant: #FFF6E6;
+  --color-on-surface-variant: #4A4D55;
+  --color-outline: #6E7380;
+  --color-outline-variant: #D5D9E0;
+  --color-inverse-surface: #0B0C0E;
+  --color-inverse-on-surface: #F5F6F8;
+  --color-inverse-primary: #FFB800;
+
+  /* Status */
+  --color-success: #2E5A36;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCF8DC;
+  --color-on-success-container: #1E3523;
+  --color-warning: #8A4B00;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFE6A6;
+  --color-on-warning-container: #2B1900;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-info: #1D5B79;
+  --color-on-info: #FFFFFF;
+  --color-info-container: #D8EEFA;
+  --color-on-info-container: #0B3247;
+  --color-pending: #7A5200;
+  --color-on-pending: #FFFFFF;
+  --color-pending-container: #FFF0CC;
+  --color-on-pending-container: #452D00;
+
+  /* Font families */
+  --font-display: 'Alata', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-mono: 'Spline Sans Mono', monospace;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 }
 
 :root {
-  --background: #050505;
-  --foreground: #ffffff;
+  --background: #F8F9FA;
+  --foreground: #0B0C0E;
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
+  font-family: var(--font-body);
+  font-feature-settings: 'ss01', 'ss02';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tabular-nums shorthand pro conteudo financeiro */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+  .text-balance { text-wrap: balance; }
+  .text-pretty  { text-wrap: pretty; }
 }
 
-/* Custom Gradients */
-.bg-marmita-gradient {
-  background: linear-gradient(135deg, #FF8C00 0%, #FFD700 100%);
-}
-
-.text-marmita-gradient {
-  background: linear-gradient(135deg, #FF8C00 0%, #FFD700 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
-}
-
-.glow-orange {
-  box-shadow: 0 0 40px rgba(255, 140, 0, 0.15);
-}
-
-/* Scroll Animation Helpers */
-.canvas-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  z-index: 5;
-  pointer-events: none;
+/* Material Symbols — tamanhos herdam de font-size do container */
+.material-symbols-outlined {
+  display: inline-block;
+  line-height: 1 !important;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }

@@ -1,34 +1,103 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { ReactNode, CSSProperties } from 'react';
 
 /* ──────────────────────────────────────────────────────────────
-   Design tokens — consistentes em TODO o site.
-   Dark warm, Fraunces serif para display, laranja único.
+   Marmita Code — Design System WaaS
+   Light-mode corporativo com toque editorial acolhedor.
+   Cores oficiais da logomarca, Alata + Instrument Sans + Spline Mono.
    ────────────────────────────────────────────────────────────── */
 
 export const C = {
-  bg: '#1A120E',
-  bgElevated: '#241915',
-  bgSoft: '#2D201B',
-  border: 'rgba(245,239,228,0.08)',
-  borderStrong: 'rgba(245,239,228,0.14)',
-  text: '#F5EFE4',
-  textMuted: '#B8A99A',
-  textFaint: '#80725F',
-  accent: '#F97316',
-  accentInk: '#C84C09',
-  accentSoft: 'rgba(249,115,22,0.12)',
-  amber: '#F5C86B',
-  amberSoft: 'rgba(245,200,107,0.12)',
+  // Brand
+  brandOrange: '#FF7A00',
+  brandCream: '#FFF6E6',
+  brandCharcoal: '#0B0C0E',
+  brandCaramel: '#FFB800',
+  brandGreen: '#3E6B48',
+
+  // Primary
+  primary: '#B84B00',
+  onPrimary: '#FFFFFF',
+  primaryContainer: '#FF7A00',
+  onPrimaryContainer: '#0B0C0E',
+  secondaryContainer: '#FFE6A6',
+  onSecondaryContainer: '#2B1900',
+
+  // Surfaces
+  background: '#F8F9FA',
+  onBackground: '#0B0C0E',
+  surface: '#F8F9FA',
+  surfaceBright: '#FFFFFF',
+  surfaceContainerLowest: '#FFFFFF',
+  surfaceContainerLow: '#F3F4F6',
+  surfaceContainer: '#ECEEF2',
+  surfaceContainerHigh: '#E4E6EB',
+  onSurface: '#0B0C0E',
+  onSurfaceVariant: '#4A4D55',
+  surfaceVariant: '#FFF6E6',
+  outline: '#6E7380',
+  outlineVariant: '#D5D9E0',
+
+  // Inverse (hero escuro, footer)
+  inverseSurface: '#0B0C0E',
+  inverseOnSurface: '#F5F6F8',
+  inversePrimary: '#FFB800',
+
+  // Status
+  success: '#2E5A36',
+  successContainer: '#DCF8DC',
+  onSuccessContainer: '#1E3523',
+  warning: '#8A4B00',
+  warningContainer: '#FFE6A6',
+  onWarningContainer: '#2B1900',
+  error: '#BA1A1A',
+  errorContainer: '#FFDAD6',
+  onErrorContainer: '#93000A',
+  info: '#1D5B79',
+  infoContainer: '#D8EEFA',
+  onInfoContainer: '#0B3247',
+  pending: '#7A5200',
+  pendingContainer: '#FFF0CC',
+  onPendingContainer: '#452D00',
+
+  /* ── Aliases legados (paginas ainda nao migradas pro DS WaaS) ────
+     Mantem compilacao e um visual coerente no light-mode enquanto
+     cada pagina e refeita por completo. Ao migrar, use os tokens
+     novos (primary, onSurface, outlineVariant, etc.) e, depois que
+     todo arquivo estiver limpo, podemos remover este bloco. */
+  bg: '#F8F9FA',
+  bgElevated: '#FFFFFF',
+  bgSoft: '#F3F4F6',
+  text: '#0B0C0E',
+  textMuted: '#4A4D55',
+  textFaint: '#6E7380',
+  accent: '#B84B00',
+  accentInk: '#8A3800',
+  accentSoft: 'rgba(184,75,0,0.08)',
+  amber: '#FFB800',
+  amberSoft: 'rgba(255,184,0,0.14)',
+  border: '#D5D9E0',
+  borderStrong: '#B7BCC6',
 } as const;
 
-export const serif = {
-  fontFamily: 'var(--font-fraunces), Georgia, serif',
+export const display = {
+  fontFamily: 'var(--font-alata), sans-serif',
+  letterSpacing: '-0.25px',
 } as const;
 
-export const sans = {
-  fontFamily: 'var(--font-plus-jakarta), system-ui, sans-serif',
+export const body = {
+  fontFamily: 'var(--font-instrument-sans), system-ui, sans-serif',
 } as const;
+
+export const mono = {
+  fontFamily: 'var(--font-spline-mono), ui-monospace, monospace',
+  fontVariantNumeric: 'tabular-nums',
+} as const;
+
+/* Legacy aliases — a home antiga usava `serif` e `sans` como variaveis
+   de style. Mantemos o nome para nao quebrar nada do que ainda usa. */
+export const serif = display;
+export const sans = body;
 
 /* ──────────────────────────────────────────────────────────────
    PageShell — wrapper padrao de toda pagina
@@ -36,299 +105,369 @@ export const sans = {
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <main
-      className="relative min-h-screen overflow-x-hidden"
-      style={{
-        backgroundColor: C.bg,
-        color: C.text,
-        ...sans,
-      }}
+      className="relative min-h-screen"
+      style={{ backgroundColor: C.surface, color: C.onSurface, ...body }}
     >
-      {/* Ambiente warm: glows sutis + grao de papel, igual em todas as paginas */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div
-          className="absolute top-0 right-[-10%] w-[55%] h-[75vh] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(249,115,22,0.13) 0%, rgba(249,115,22,0.03) 45%, transparent 70%)',
-            filter: 'blur(40px)',
-          }}
-        />
-        <div
-          className="absolute top-[40vh] left-[-15%] w-[45%] h-[50vh] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(245,200,107,0.06) 0%, transparent 65%)',
-            filter: 'blur(40px)',
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              'url("data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22><filter id=%22n%22><feTurbulence baseFrequency=%220.8%22 numOctaves=%222%22 stitchTiles=%22stitch%22/><feColorMatrix values=%220 0 0 0 0.96  0 0 0 0 0.93  0 0 0 0 0.89  0 0 0 0.04 0%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/></svg>")',
-            opacity: 0.5,
-            mixBlendMode: 'overlay',
-          }}
-        />
-      </div>
-      <div className="relative">{children}</div>
+      {children}
     </main>
   );
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Section — espacamento vertical padrao
+   Section — espacamento vertical e largura padrao
    ────────────────────────────────────────────────────────────── */
 export function Section({
   children,
   id,
+  tone = 'default',
+  divider = false,
   className = '',
-  divider,
 }: {
   children: ReactNode;
   id?: string;
-  className?: string;
+  tone?: 'default' | 'low' | 'invert' | 'cream';
   divider?: boolean;
+  className?: string;
 }) {
+  const bg =
+    tone === 'low'
+      ? C.surfaceContainerLow
+      : tone === 'invert'
+        ? C.inverseSurface
+        : tone === 'cream'
+          ? C.brandCream
+          : 'transparent';
+  const color = tone === 'invert' ? C.inverseOnSurface : C.onSurface;
+  const borderTop = divider ? `1px solid ${C.outlineVariant}` : undefined;
   return (
     <section
       id={id}
-      className={`relative px-6 py-20 md:py-28 ${className}`}
-      style={divider ? { borderTop: `1px solid ${C.border}` } : undefined}
+      className={`py-16 md:py-20 ${className}`}
+      style={{ backgroundColor: bg, color, borderTop }}
     >
-      {children}
+      <div className="max-w-7xl mx-auto px-4 md:px-6">{children}</div>
     </section>
   );
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Eyebrow — serif italic pequeno, substitui ALL-CAPS pill
+   Tipografia
    ────────────────────────────────────────────────────────────── */
-export function Eyebrow({ children }: { children: ReactNode }) {
+export function Display({ children, className = '' }: { children: ReactNode; className?: string; size?: 'md' | 'lg' | 'xl' }) {
   return (
-    <div
-      className="text-sm mb-5 flex items-center gap-3"
-      style={{ ...serif, color: C.accent, fontStyle: 'italic' }}
+    <h1
+      className={`text-[32px] leading-[38px] md:text-[48px] md:leading-[56px] text-balance ${className}`}
+      style={{ ...display, color: 'inherit' }}
     >
-      <span
-        aria-hidden
-        className="inline-block w-8 h-px"
-        style={{ backgroundColor: C.accent }}
-      />
       {children}
-    </div>
+    </h1>
   );
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Display — titulo grande em Fraunces serif
-   formato: "Texto normal <em>com enfase italica</em>"
-   ────────────────────────────────────────────────────────────── */
-export function Display({
-  children,
-  size = 'lg',
-  className = '',
-}: {
-  children: ReactNode;
-  size?: 'md' | 'lg' | 'xl';
-  className?: string;
-}) {
-  const sizes = {
-    md: 'text-4xl md:text-5xl',
-    lg: 'text-5xl md:text-6xl',
-    xl: 'text-6xl md:text-7xl lg:text-8xl',
-  };
+export function HeadlineLg({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <h2
-      className={`${sizes[size]} leading-[1.02] tracking-[-0.02em] ${className}`}
-      style={{
-        ...serif,
-        fontWeight: 400,
-        color: C.text,
-        fontVariationSettings: '"opsz" 144, "SOFT" 40',
-      }}
+      className={`text-[24px] leading-[30px] md:text-[30px] md:leading-[36px] ${className}`}
+      style={{ ...display, color: C.onSurface }}
     >
       {children}
     </h2>
   );
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Lead — paragrafo introdutorio
-   ────────────────────────────────────────────────────────────── */
-export function Lead({
-  children,
-  className = '',
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+export function HeadlineMd({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <h3
+      className={`text-[20px] leading-[26px] md:text-[24px] md:leading-[30px] ${className}`}
+      style={{ ...display, color: 'inherit' }}
+    >
+      {children}
+    </h3>
+  );
+}
+
+export function TitleMd({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <h4
+      className={`text-[16px] leading-[22px] font-semibold ${className}`}
+      style={{ ...body, color: 'inherit' }}
+    >
+      {children}
+    </h4>
+  );
+}
+
+export function BodyLg({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <p
-      className={`text-lg md:text-xl leading-relaxed max-w-[52ch] ${className}`}
-      style={{ color: C.textMuted }}
+      className={`text-[16px] leading-[26px] ${className}`}
+      style={{ ...body, color: C.onSurfaceVariant }}
     >
       {children}
     </p>
   );
 }
 
+export function BodyMd({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <p
+      className={`text-[14px] leading-[22px] ${className}`}
+      style={{ ...body, color: C.onSurfaceVariant }}
+    >
+      {children}
+    </p>
+  );
+}
+
+/* Legacy — a home antiga usa Lead e Emph */
+export function Lead({ children }: { children: ReactNode }) {
+  return (
+    <p
+      className="text-[16px] leading-[26px] md:text-[18px] md:leading-[28px]"
+      style={{ ...body, color: C.onSurfaceVariant }}
+    >
+      {children}
+    </p>
+  );
+}
+
+export function Emph({ children }: { children: ReactNode }) {
+  return <span style={{ color: C.primary }}>{children}</span>;
+}
+
 /* ──────────────────────────────────────────────────────────────
-   SectionHead — eyebrow + display + lead juntos
+   Icone Material Symbols
+   ────────────────────────────────────────────────────────────── */
+export function Icon({
+  name,
+  className = '',
+  style,
+}: {
+  name: string;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <span
+      className={`material-symbols-outlined ${className}`}
+      aria-hidden="true"
+      style={style}
+    >
+      {name}
+    </span>
+  );
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Botoes
+   ────────────────────────────────────────────────────────────── */
+export function PrimaryBtn({
+  href,
+  children,
+  icon,
+  onClick,
+  type,
+}: {
+  href?: string;
+  children: ReactNode;
+  icon?: string;
+  onClick?: () => void;
+  type?: 'button' | 'submit';
+}) {
+  const inner = (
+    <>
+      <span className="text-[14px] leading-[20px] font-semibold tracking-[0.1px]">
+        {children}
+      </span>
+      {icon && <Icon name={icon} style={{ fontSize: 18 }} />}
+    </>
+  );
+  const style: CSSProperties = {
+    backgroundColor: C.primary,
+    color: C.onPrimary,
+    boxShadow: '0 1px 2px rgba(11,12,14,0.06)',
+  };
+  const cls =
+    'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] transition-colors duration-[120ms] hover:brightness-110';
+  if (href) {
+    return (
+      <Link href={href} className={cls} style={style}>
+        {inner}
+      </Link>
+    );
+  }
+  return (
+    <button type={type ?? 'button'} onClick={onClick} className={cls} style={style}>
+      {inner}
+    </button>
+  );
+}
+
+export function SecondaryBtn({
+  href,
+  children,
+  icon,
+}: {
+  href: string;
+  children: ReactNode;
+  icon?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] transition-colors duration-[120ms]"
+      style={{
+        backgroundColor: C.brandCaramel,
+        color: C.onPrimaryContainer,
+        boxShadow: '0 1px 2px rgba(11,12,14,0.08)',
+      }}
+    >
+      <span className="text-[14px] leading-[20px] font-semibold tracking-[0.1px]">
+        {children}
+      </span>
+      {icon && <Icon name={icon} style={{ fontSize: 18 }} />}
+    </Link>
+  );
+}
+
+export function GhostBtn({
+  href,
+  children,
+  invert = false,
+}: {
+  href: string;
+  children: ReactNode;
+  invert?: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center justify-center px-5 py-2.5 rounded-[8px] transition-colors duration-[120ms]"
+      style={{
+        backgroundColor: invert ? 'rgba(245,246,248,0.08)' : C.surfaceContainerLowest,
+        color: invert ? C.inverseOnSurface : C.onSurface,
+        border: invert ? '1px solid rgba(245,246,248,0.14)' : `1px solid ${C.outlineVariant}`,
+      }}
+    >
+      <span className="text-[14px] leading-[20px] font-semibold tracking-[0.1px]">
+        {children}
+      </span>
+    </Link>
+  );
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Card
+   ────────────────────────────────────────────────────────────── */
+export function Card({
+  children,
+  tone = 'lowest',
+  className = '',
+  accent = false,
+}: {
+  children: ReactNode;
+  tone?: 'lowest' | 'low' | 'cream';
+  className?: string;
+  accent?: boolean;
+}) {
+  const bg =
+    tone === 'low'
+      ? C.surfaceContainerLow
+      : tone === 'cream'
+        ? C.brandCream
+        : C.surfaceContainerLowest;
+  return (
+    <article
+      className={`rounded-[12px] p-6 md:p-8 flex flex-col gap-3 ${className}`}
+      style={{
+        backgroundColor: bg,
+        border: accent ? `2px solid ${C.primary}` : `1px solid ${C.outlineVariant}`,
+        boxShadow: tone === 'lowest' ? '0 1px 2px rgba(11,12,14,0.04)' : undefined,
+      }}
+    >
+      {children}
+    </article>
+  );
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Chip / Badge
+   ────────────────────────────────────────────────────────────── */
+export function Chip({
+  children,
+  tone = 'default',
+}: {
+  children: ReactNode;
+  tone?: 'default' | 'success' | 'warning' | 'pending' | 'error' | 'info' | 'primary';
+}) {
+  const toneMap = {
+    default: [C.surfaceVariant, C.onSurfaceVariant],
+    success: [C.successContainer, C.onSuccessContainer],
+    warning: [C.warningContainer, C.onWarningContainer],
+    pending: [C.pendingContainer, C.onPendingContainer],
+    error: [C.errorContainer, C.onErrorContainer],
+    info: [C.infoContainer, C.onInfoContainer],
+    primary: [C.primary, C.onPrimary],
+  } as const;
+  const [bg, fg] = toneMap[tone];
+  return (
+    <span
+      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-[0.3px]"
+      style={{ backgroundColor: bg, color: fg }}
+    >
+      {children}
+    </span>
+  );
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Legacy helpers mantidos p/ nao quebrar paginas antigas
    ────────────────────────────────────────────────────────────── */
 export function SectionHead({
   eyebrow,
   title,
   lead,
-  align = 'left',
-  size = 'lg',
+  size: _size = 'md',
 }: {
   eyebrow?: ReactNode;
   title: ReactNode;
   lead?: ReactNode;
-  align?: 'left' | 'center';
-  size?: 'md' | 'lg' | 'xl';
+  size?: 'md' | 'lg';
 }) {
-  const alignClass = align === 'center' ? 'text-center mx-auto' : '';
   return (
-    <div className={`max-w-3xl ${alignClass}`}>
+    <div className="max-w-2xl flex flex-col gap-2">
       {eyebrow && (
-        <div className={align === 'center' ? 'flex justify-center' : ''}>
-          <Eyebrow>{eyebrow}</Eyebrow>
-        </div>
+        <span
+          className="text-[12px] font-semibold tracking-[0.2px]"
+          style={{ color: C.primary, ...body }}
+        >
+          {eyebrow}
+        </span>
       )}
-      <Display size={size}>{title}</Display>
-      {lead && <div className="mt-6"><Lead>{lead}</Lead></div>}
+      <HeadlineLg>{title}</HeadlineLg>
+      {lead && <BodyLg>{lead}</BodyLg>}
     </div>
   );
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Emph — enfase italica laranja dentro de um Display
-   ────────────────────────────────────────────────────────────── */
-export function Emph({ children }: { children: ReactNode }) {
-  return (
-    <em
-      style={{
-        fontStyle: 'italic',
-        color: C.accent,
-        fontVariationSettings: '"opsz" 144, "SOFT" 80, "WONK" 1',
-      }}
-    >
-      {children}
-    </em>
-  );
-}
-
-/* ──────────────────────────────────────────────────────────────
-   PrimaryBtn — botao principal, sem glow
-   ────────────────────────────────────────────────────────────── */
-export function PrimaryBtn({
-  href,
-  children,
-  external,
-  className = '',
-}: {
-  href: string;
-  children: ReactNode;
-  external?: boolean;
-  className?: string;
-}) {
-  const classes =
-    `inline-flex items-center gap-3 px-7 py-4 text-sm font-semibold ` +
-    `transition-transform hover:translate-x-1 rounded-full ${className}`;
-  const style = {
-    backgroundColor: C.accent,
-    color: '#1A0E00',
-    letterSpacing: '0.01em',
-  };
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} style={style}>
-        {children}
-      </a>
-    );
-  }
-  return (
-    <Link href={href} className={classes} style={style}>
-      {children}
-    </Link>
-  );
-}
-
-/* ──────────────────────────────────────────────────────────────
-   GhostBtn — botao secundario outline
-   ────────────────────────────────────────────────────────────── */
-export function GhostBtn({
-  href,
-  children,
-  external,
-  className = '',
-}: {
-  href: string;
-  children: ReactNode;
-  external?: boolean;
-  className?: string;
-}) {
-  const classes =
-    `inline-flex items-center gap-3 px-7 py-4 text-sm font-semibold ` +
-    `transition-colors rounded-full ${className}`;
-  const style = {
-    color: C.text,
-    border: `1px solid ${C.borderStrong}`,
-    backgroundColor: 'transparent',
-  };
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} style={style}>
-        {children}
-      </a>
-    );
-  }
-  return (
-    <Link href={href} className={classes} style={style}>
-      {children}
-    </Link>
-  );
-}
-
-/* ──────────────────────────────────────────────────────────────
-   Card — padrao unico, sem gradient background nem blur orbs
-   ────────────────────────────────────────────────────────────── */
-export function Card({
-  children,
-  className = '',
-  accent,
-  as: Tag = 'div',
-}: {
-  children: ReactNode;
-  className?: string;
-  accent?: boolean;
-  as?: React.ElementType;
-}) {
-  return (
-    <Tag
-      className={`rounded-3xl p-8 ${className}`}
-      style={{
-        backgroundColor: accent ? C.accentSoft : C.bgElevated,
-        border: `1px solid ${accent ? 'rgba(249,115,22,0.3)' : C.border}`,
-      }}
-    >
-      {children}
-    </Tag>
-  );
-}
-
-/* ──────────────────────────────────────────────────────────────
-   Numero — N.º 01 em caps compactas, tipografia de cardapio
-   ────────────────────────────────────────────────────────────── */
-export function Numero({ n }: { n: number }) {
+export function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <span
-      className="text-xs tracking-[0.2em]"
-      style={{ ...sans, color: C.textFaint, fontWeight: 600 }}
+      className="text-[12px] font-semibold tracking-[0.2px]"
+      style={{ color: C.primary, ...body }}
     >
-      N.º {String(n).padStart(2, '0')}
+      {children}
+    </span>
+  );
+}
+
+export function Numero({ n }: { n: number | string }) {
+  return (
+    <span
+      className="text-[12px] font-semibold tracking-[0.1px]"
+      style={{ ...mono, color: C.primary }}
+    >
+      {String(n).padStart(2, '0')}
     </span>
   );
 }
