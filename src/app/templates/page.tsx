@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getTemplates } from '@/lib/data';
 import { TemplateCard } from '@/components/TemplateCard';
+import { DEMO_TEMPLATES } from '@/app/exemplo/[slug]/_templates/registry';
 import {
   C,
   PageShell,
@@ -13,6 +14,7 @@ import {
   PrimaryBtn,
   Icon,
   body,
+  mono,
 } from '@/components/ui';
 
 export const revalidate = 60;
@@ -135,26 +137,89 @@ export default async function TemplatesPage({
             ))}
           </div>
 
-          {filtered.length === 0 ? (
-            <div
-              className="text-center py-14 rounded-[20px]"
-              style={{
-                backgroundColor: C.surfaceContainerLowest,
-                border: `1px solid ${C.outlineVariant}`,
-              }}
-            >
-              <BodyLg className="mb-6">Nenhum template nesta categoria ainda.</BodyLg>
-              <PrimaryBtn href="/encomendar/personalizado">
-                Encomendar personalizado
-              </PrimaryBtn>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
               {filtered.map((t) => (
                 <TemplateCard key={t.id} template={t} />
               ))}
             </div>
           )}
+
+          <div className="flex items-end justify-between flex-wrap gap-3 mb-8 pt-10" style={{ borderTop: `1px solid ${C.outlineVariant}` }}>
+            <div>
+              <span className="text-[12px] font-semibold uppercase tracking-[0.2px]" style={{ ...mono, color: C.primary }}>
+                Templates antigos · catálogo clássico
+              </span>
+              <HeadlineMd className="mt-2" style={{ color: C.onSurface }}>
+                Os 17 templates do nosso acervo
+              </HeadlineMd>
+              <BodyMd className="mt-2 max-w-[56ch]">
+                Modelos navegáveis que já foram entregues a clientes anteriores. Clique em qualquer um pra abrir a demo interativa e veja ao vivo como ficaria com a sua marca.
+              </BodyMd>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Object.values(DEMO_TEMPLATES).map((d) => (
+              <Link
+                key={d.slug}
+                href={`/exemplo/${d.slug}`}
+                className="group flex flex-col rounded-[20px] overflow-hidden transition-colors"
+                style={{
+                  backgroundColor: C.surfaceContainerLowest,
+                  border: `1px solid ${C.outlineVariant}`,
+                }}
+              >
+                <div
+                  className="relative aspect-[16/10] overflow-hidden flex items-center justify-center"
+                  style={{ backgroundColor: C.surfaceContainerLow }}
+                >
+                  <span
+                    className="text-[13px] font-semibold uppercase tracking-[0.2px]"
+                    style={{ color: C.onSurfaceVariant, ...body }}
+                  >
+                    {d.category}
+                  </span>
+                  <span className="absolute top-3 left-3">
+                    <Chip>Demo navegável</Chip>
+                  </span>
+                </div>
+                <div className="p-5 flex flex-col gap-2">
+                  <span
+                    className="text-[11px] font-semibold uppercase tracking-[0.2px]"
+                    style={{ color: C.primary, ...body }}
+                  >
+                    {d.category}
+                  </span>
+                  <h3
+                    className="text-[18px] font-semibold"
+                    style={{ color: C.onSurface, fontFamily: '"Alata", sans-serif' }}
+                  >
+                    {d.name}
+                  </h3>
+                  <p className="text-[13px] leading-[20px]" style={{ color: C.onSurfaceVariant, ...body }}>
+                    {d.description}
+                  </p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold" style={{ color: C.primary, ...body }}>
+                    Abrir demo <Icon name="arrow_forward" style={{ fontSize: 16 }} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div
+            className="mt-14 text-center py-10 rounded-[20px]"
+            style={{
+              backgroundColor: C.surfaceContainerLowest,
+              border: `1px solid ${C.outlineVariant}`,
+            }}
+          >
+            <BodyLg className="mb-5">Quer um site 100% do zero, não um dos templates?</BodyLg>
+            <PrimaryBtn href="/encomendar/personalizado">
+              Encomendar personalizado
+            </PrimaryBtn>
+          </div>
         </div>
       </Section>
     </PageShell>

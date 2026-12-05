@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { getProfile } from '@/lib/auth';
 import { signOut } from '@/app/login/actions';
-import { C, body, Icon, PrimaryBtn } from '@/components/ui';
+import { C, body, PrimaryBtn } from '@/components/ui';
+import { MobileMenu } from '@/components/MobileMenu';
 
 const NAV = [
   { href: '/', label: 'Início' },
@@ -93,63 +94,7 @@ export async function SiteHeader() {
           )}
         </div>
 
-        <details className="lg:hidden relative">
-          <summary
-            className="list-none inline-flex items-center justify-center w-10 h-10 rounded-[8px] cursor-pointer"
-            style={{
-              backgroundColor: C.surfaceContainerLow,
-              color: C.onSurface,
-            }}
-            aria-label="Abrir menu"
-          >
-            <Icon name="menu" style={{ fontSize: 24 }} />
-          </summary>
-          <div
-            className="absolute right-0 top-12 w-64 rounded-[12px] p-3 flex flex-col gap-1"
-            style={{
-              backgroundColor: C.surfaceContainerLowest,
-              border: `1px solid ${C.outlineVariant}`,
-              boxShadow: '0 12px 40px rgba(11,12,14,0.14)',
-            }}
-          >
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="px-3 py-2 rounded-[8px] text-[14px] font-semibold"
-                style={{ color: C.onSurface, ...body }}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <div className="mt-2 pt-3 flex flex-col gap-2" style={{ borderTop: `1px solid ${C.outlineVariant}` }}>
-              {profile ? (
-                <Link
-                  href="/cliente/conta"
-                  className="px-3 py-2 rounded-[8px] text-[14px] font-semibold text-center"
-                  style={{ color: C.onSurface, border: `1px solid ${C.outlineVariant}` }}
-                >
-                  Minha conta
-                </Link>
-              ) : (
-                <Link
-                  href="/login"
-                  className="px-3 py-2 rounded-[8px] text-[14px] font-semibold text-center"
-                  style={{ color: C.onSurface, border: `1px solid ${C.outlineVariant}` }}
-                >
-                  Entrar
-                </Link>
-              )}
-              <Link
-                href="/orcamento"
-                className="px-3 py-2 rounded-[8px] text-[14px] font-semibold text-center"
-                style={{ backgroundColor: C.primary, color: C.onPrimary }}
-              >
-                Solicitar orçamento
-              </Link>
-            </div>
-          </div>
-        </details>
+        <MobileMenu nav={NAV} signedIn={Boolean(profile)} />
       </div>
     </header>
   );

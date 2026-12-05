@@ -244,7 +244,7 @@ export default function PlanosPage() {
           <div className="flex flex-wrap gap-3 justify-center">
             <PrimaryBtn href="/orcamento">Solicitar orçamento</PrimaryBtn>
             <Link
-              href="/cases"
+              href="/templates"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] text-[14px] font-semibold transition-colors"
               style={{
                 border: `1px solid rgba(245,246,248,0.24)`,
