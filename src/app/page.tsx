@@ -19,6 +19,7 @@ import {
   Chip,
 } from '@/components/ui';
 import { WhatsAppWidget } from '@/components/WhatsAppWidget';
+import { Reveal, Stagger, StaggerItem, Float, HoverLift } from '@/components/Reveal';
 
 const SERVICOS = [
   {
@@ -127,8 +128,8 @@ export default function Home() {
         }}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-14 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 flex flex-col gap-6">
-            <div
+          <Stagger className="lg:col-span-6 flex flex-col gap-6" gap={0.12}>
+            <StaggerItem
               className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full"
               style={{
                 backgroundColor: C.surfaceContainerHigh,
@@ -143,44 +144,50 @@ export default function Home() {
               <span className="text-[12px] font-semibold tracking-[0.2px]" style={body}>
                 Solução entregue quentinha. • Sites que vendem.
               </span>
-            </div>
+            </StaggerItem>
 
-            <Display className="text-pretty" >
-              <span style={{ color: C.inverseOnSurface }}>
-                Seu negócio merece um site profissional.
-              </span>
-            </Display>
+            <StaggerItem>
+              <Display className="text-pretty">
+                <span style={{ color: C.inverseOnSurface }}>
+                  Seu negócio merece um site profissional.
+                </span>
+              </Display>
+            </StaggerItem>
 
-            <p
-              className="text-[16px] leading-[26px] max-w-prose text-pretty"
-              style={{ ...body, color: '#C9CBD1' }}
-            >
-              Desenvolvemos sites modernos, personalizados e preparados para
-              ajudar seu negócio a crescer — com contratação inicial transparente
-              e manutenção mensal acessível.
-            </p>
+            <StaggerItem>
+              <p
+                className="text-[16px] leading-[26px] max-w-prose text-pretty"
+                style={{ ...body, color: '#C9CBD1' }}
+              >
+                Desenvolvemos sites modernos, personalizados e preparados para
+                ajudar seu negócio a crescer — com contratação inicial transparente
+                e manutenção mensal acessível.
+              </p>
+            </StaggerItem>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <StaggerItem className="flex flex-wrap items-center gap-3 pt-1">
               <SecondaryBtn href="#planos" icon="arrow_forward">
                 Conhecer nossos planos
               </SecondaryBtn>
               <GhostBtn href="/orcamento" invert>
                 Solicitar orçamento
               </GhostBtn>
-            </div>
-          </div>
+            </StaggerItem>
+          </Stagger>
 
-          <div className="lg:col-span-6 relative">
-            <div
-              className="rounded-[16px] overflow-hidden"
-              style={{
-                border: `1px solid ${C.outline}`,
-                backgroundColor: '#0E0F13',
-                boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
-              }}
-            >
-              <HeroMockup />
-            </div>
+          <Reveal className="lg:col-span-6 relative" delay={0.2} y={32}>
+            <Float amount={6} duration={5}>
+              <div
+                className="rounded-[16px] overflow-hidden"
+                style={{
+                  border: `1px solid ${C.outline}`,
+                  backgroundColor: '#0E0F13',
+                  boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+                }}
+              >
+                <HeroMockup />
+              </div>
+            </Float>
 
             {/* Card flutuante — status */}
             <div
@@ -229,7 +236,7 @@ export default function Home() {
                 A partir de R$ 97,00
               </span>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -285,43 +292,44 @@ export default function Home() {
       {/* SERVIÇOS */}
       <Section id="servicos" tone="low" divider>
         <div className="flex flex-col gap-10">
-          <div className="max-w-2xl flex flex-col gap-2">
+          <Reveal className="max-w-2xl flex flex-col gap-2">
             <HeadlineLg>Serviços preparados para o seu negócio</HeadlineLg>
             <BodyLg>
               Tecnologia prática, design sob medida e foco em resultados reais.
             </BodyLg>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          </Reveal>
+          <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {SERVICOS.map((s) => (
-              <article
-                key={s.title}
-                className="rounded-[12px] p-6 flex flex-col gap-3"
-                style={{
-                  backgroundColor: C.surfaceContainerLowest,
-                  border: `1px solid ${C.outlineVariant}`,
-                }}
-              >
-                <Icon name={s.icon} style={{ fontSize: 28, color: C.primary }} />
-                <TitleMd>{s.title}</TitleMd>
-                <BodyMd>{s.desc}</BodyMd>
-              </article>
+              <StaggerItem key={s.title}>
+                <HoverLift
+                  className="rounded-[12px] p-6 flex flex-col gap-3 h-full"
+                  style={{
+                    backgroundColor: C.surfaceContainerLowest,
+                    border: `1px solid ${C.outlineVariant}`,
+                  }}
+                >
+                  <Icon name={s.icon} style={{ fontSize: 28, color: C.primary }} />
+                  <TitleMd>{s.title}</TitleMd>
+                  <BodyMd>{s.desc}</BodyMd>
+                </HoverLift>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </Section>
 
       {/* COMO FUNCIONA */}
       <Section id="como-funciona">
         <div className="flex flex-col gap-10">
-          <div className="max-w-2xl flex flex-col gap-2">
+          <Reveal className="max-w-2xl flex flex-col gap-2">
             <HeadlineLg>Como funciona</HeadlineLg>
             <BodyLg>
               Do pedido à publicação, você acompanha cada etapa pelo portal.
             </BodyLg>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          </Reveal>
+          <Stagger className="grid grid-cols-1 md:grid-cols-5 gap-4" gap={0.06}>
             {ETAPAS.map((e) => (
-              <div
+              <StaggerItem
                 key={e.n}
                 className="rounded-[12px] p-4 flex flex-col gap-2"
                 style={{
@@ -347,9 +355,9 @@ export default function Home() {
                 >
                   {e.desc}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </Section>
 
