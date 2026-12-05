@@ -78,7 +78,7 @@ const CASES: Case[] = [
     slug: 'agoramed',
     title: 'AgoraMed',
     tagline: 'Pronto para o plantão',
-    url: 'https://agoramed.vercel.app',
+    url: 'https://andersongleryston.med.br',
     category: 'EdTech · Área de Membros',
     cliente: 'Instituição parceira',
     ano: '2026',
