@@ -68,7 +68,7 @@ export default async function SuccessPage({
         )}
 
         <div className="flex flex-col md:flex-row gap-3 justify-center">
-          <PrimaryBtn href="/conta">Acompanhar na minha conta</PrimaryBtn>
+          <PrimaryBtn href="/cliente/conta">Acompanhar na minha conta</PrimaryBtn>
           <GhostBtn href="/cases">Ver mais trabalhos</GhostBtn>
         </div>
       </div>

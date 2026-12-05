@@ -60,7 +60,7 @@ export default async function BriefingPage({ params }: { params: Promise<{ order
           Acesso negado
         </Display>
         <BodyLg className="mb-8">Este pedido não pertence à sua conta.</BodyLg>
-        <PrimaryBtn href="/conta">Ir pra minha conta</PrimaryBtn>
+        <PrimaryBtn href="/cliente/conta">Ir pra minha conta</PrimaryBtn>
       </>,
     );
   }
@@ -83,7 +83,7 @@ export default async function BriefingPage({ params }: { params: Promise<{ order
         </BodyLg>
         <BodyMd className="mb-8">Pedido #{order.id.slice(0, 8)}</BodyMd>
         <div className="flex justify-center gap-3 flex-wrap">
-          <GhostBtn href="/conta">Ver meus pedidos</GhostBtn>
+          <GhostBtn href="/cliente/conta">Ver meus pedidos</GhostBtn>
           <Link
             href={`/briefing/${orderId}`}
             className="text-[13px] font-semibold"
@@ -114,7 +114,7 @@ export default async function BriefingPage({ params }: { params: Promise<{ order
         <BodyLg className="mb-8">
           Já estamos cuidando do seu site. Em breve você recebe o cronograma pelo WhatsApp.
         </BodyLg>
-        <PrimaryBtn href="/conta">Minha conta</PrimaryBtn>
+        <PrimaryBtn href="/cliente/conta">Minha conta</PrimaryBtn>
       </>,
     );
   }

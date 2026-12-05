@@ -59,7 +59,7 @@ export async function SiteHeader() {
                 </Link>
               )}
               <Link
-                href="/conta"
+                href="/cliente/conta"
                 className="text-[14px] font-semibold px-3 py-2 rounded-[8px] transition-colors duration-[120ms]"
                 style={{ color: C.onSurface, ...body }}
               >
@@ -125,7 +125,7 @@ export async function SiteHeader() {
             <div className="mt-2 pt-3 flex flex-col gap-2" style={{ borderTop: `1px solid ${C.outlineVariant}` }}>
               {profile ? (
                 <Link
-                  href="/conta"
+                  href="/cliente/conta"
                   className="px-3 py-2 rounded-[8px] text-[14px] font-semibold text-center"
                   style={{ color: C.onSurface, border: `1px solid ${C.outlineVariant}` }}
                 >

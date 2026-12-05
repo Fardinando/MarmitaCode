@@ -27,7 +27,7 @@ export default async function FalhaPage({
           Seu pedido continua salvo — você pode tentar de novo quando quiser.
         </BodyLg>
         <div className="flex gap-3 justify-center flex-wrap">
-          {order && <PrimaryBtn href="/conta">Tentar de novo</PrimaryBtn>}
+          {order && <PrimaryBtn href="/cliente/conta">Tentar de novo</PrimaryBtn>}
           <GhostBtn href="/">Voltar ao início</GhostBtn>
         </div>
       </div>

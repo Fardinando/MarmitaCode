@@ -21,7 +21,7 @@ export default function PendentePage() {
           Mercado Pago confirmar, você recebe um e-mail e o site entra em produção.
         </BodyLg>
         <div className="flex gap-3 justify-center flex-wrap">
-          <GhostBtn href="/conta">Minha conta</GhostBtn>
+          <GhostBtn href="/cliente/conta">Minha conta</GhostBtn>
           <PrimaryBtn href="/">Voltar ao início</PrimaryBtn>
         </div>
       </div>

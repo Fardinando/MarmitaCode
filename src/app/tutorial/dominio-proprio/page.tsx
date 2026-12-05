@@ -73,7 +73,7 @@ export default function TutorialDominioPage() {
       <Section>
         <article className="max-w-3xl mx-auto px-4 md:px-6 py-10 md:py-16">
           <Link
-            href="/conta"
+            href="/cliente/conta"
             className="inline-flex items-center gap-1 text-[13px] font-semibold mb-8"
             style={{ color: C.onSurfaceVariant, ...body }}
           >
