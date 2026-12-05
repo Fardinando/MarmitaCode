@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteChromeGate } from "@/components/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 
 const CLARITY_PROJECT_ID = "zb7r4lb2wt";
@@ -104,7 +105,9 @@ export default function RootLayout({
       <body className="antialiased">
         <SiteHeader />
         <div className="pt-16">{children}</div>
-        <SiteFooter />
+        <SiteChromeGate>
+          <SiteFooter />
+        </SiteChromeGate>
         <Analytics />
         <Script id="ms-clarity" strategy="afterInteractive">
           {`(function(c,l,a,r,i,t,y){

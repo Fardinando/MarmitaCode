@@ -1,0 +1,455 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1796511846206,
+  "projectRoot": "C:\\Users\\Fernando Sousa\\Documents\\MarmitaCode",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "next",
+        "version": "16.2.4",
+        "category": "fullstack"
+      },
+      {
+        "name": "react",
+        "version": "19.2.4",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.2.4",
+        "category": "frontend"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": null,
+    "lintCommand": "npm run lint",
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start",
+      "lint": "eslint"
+    }
+  },
+  "conventions": {
+    "namingStyle": "camelCase",
+    "importStyle": "ES modules",
+    "testPattern": null,
+    "fileOrganization": "type-based"
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "public",
+      "src"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 8,
+      "lastAccessed": 1796511846055,
+      "keyFiles": [
+        "file.svg",
+        "globe.svg",
+        "marmitacode-logo.png",
+        "marmitacode-logo.webp",
+        "next.svg"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 1,
+      "lastAccessed": 1796511846057,
+      "keyFiles": [
+        "proxy.ts"
+      ]
+    },
+    "supabase": {
+      "path": "supabase",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1796511846058,
+      "keyFiles": [
+        "schema.sql"
+      ]
+    },
+    "src\\app": {
+      "path": "src\\app",
+      "purpose": "Application code",
+      "fileCount": 10,
+      "lastAccessed": 1796511846065,
+      "keyFiles": [
+        "apple-icon.png",
+        "error.tsx",
+        "globals.css"
+      ]
+    },
+    "src\\components": {
+      "path": "src\\components",
+      "purpose": "UI components",
+      "fileCount": 11,
+      "lastAccessed": 1796511846066,
+      "keyFiles": [
+        "AdminMetrics.tsx",
+        "BriefingForm.tsx",
+        "LoginForm.tsx"
+      ]
+    },
+    "src\\lib": {
+      "path": "src\\lib",
+      "purpose": "Library code",
+      "fileCount": 10,
+      "lastAccessed": 1796511846066,
+      "keyFiles": [
+        "async.ts",
+        "auth.ts",
+        "data.ts"
+      ]
+    },
+    "supabase\\migrations": {
+      "path": "supabase\\migrations",
+      "purpose": "Database migrations",
+      "fileCount": 4,
+      "lastAccessed": 1796511846067,
+      "keyFiles": [
+        "20261121_fix_tier_prices.sql",
+        "20261121_monthly_reminders.sql",
+        "20261121_site_renewals.sql"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "src/components/ui.tsx",
+      "accessCount": 13.874149493616562,
+      "lastAccessed": 1796412797558,
+      "type": "file"
+    },
+    {
+      "path": "src/app/admin/layout.tsx",
+      "accessCount": 2.8628340145478983,
+      "lastAccessed": 1796472412973,
+      "type": "file"
+    },
+    {
+      "path": "src/app/admin/pedidos/page.tsx",
+      "accessCount": 4.221611057591241,
+      "lastAccessed": 1796473212820,
+      "type": "file"
+    },
+    {
+      "path": "src/components/WhatsAppWidget.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796412334575,
+      "type": "file"
+    },
+    {
+      "path": "src/components/BriefingForm.tsx",
+      "accessCount": 3.996471128946762,
+      "lastAccessed": 1796412542308,
+      "type": "file"
+    },
+    {
+      "path": "src/components/OrderWizard.tsx",
+      "accessCount": 2.9960183562541816,
+      "lastAccessed": 1796412718754,
+      "type": "directory"
+    },
+    {
+      "path": "src/app/servicos/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796413313863,
+      "type": "file"
+    },
+    {
+      "path": "src/app/sobre/page.tsx",
+      "accessCount": 1.9988980142409134,
+      "lastAccessed": 1796413472892,
+      "type": "file"
+    },
+    {
+      "path": "src/app/contato/page.tsx",
+      "accessCount": 3.242481259673543,
+      "lastAccessed": 1796472684714,
+      "type": "file"
+    },
+    {
+      "path": "src/app/faq/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796413392297,
+      "type": "file"
+    },
+    {
+      "path": "src/app/orcamento/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796413396881,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cookies/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796413411934,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cadastro/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796413416194,
+      "type": "file"
+    },
+    {
+      "path": "src/app/recuperar-senha/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796413427208,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cliente/layout.tsx",
+      "accessCount": 2.9697018277696214,
+      "lastAccessed": 1796417043194,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cliente/page.tsx",
+      "accessCount": 2.9568927292532026,
+      "lastAccessed": 1796416550288,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cliente/projetos/page.tsx",
+      "accessCount": 2.955928483321917,
+      "lastAccessed": 1796416616636,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cliente/projetos/[id]/page.tsx",
+      "accessCount": 1.9778472699626146,
+      "lastAccessed": 1796416667388,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cliente/projetos/[id]/aprovacao/page.tsx",
+      "accessCount": 2.9167021051610504,
+      "lastAccessed": 1796512534953,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cliente/assinaturas/page.tsx",
+      "accessCount": 2.972590405819302,
+      "lastAccessed": 1796417064288,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cliente/financeiro/page.tsx",
+      "accessCount": 2.9728897941796824,
+      "lastAccessed": 1796417074257,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cliente/financeiro/verificar/page.tsx",
+      "accessCount": 1.9769613093656506,
+      "lastAccessed": 1796416842627,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cliente/conta/page.tsx",
+      "accessCount": 2.982699349645841,
+      "lastAccessed": 1796417052647,
+      "type": "file"
+    },
+    {
+      "path": "src/app/admin/clientes/page.tsx",
+      "accessCount": 7.878223296169781,
+      "lastAccessed": 1796473109350,
+      "type": "file"
+    },
+    {
+      "path": "src/app/admin/projetos/page.tsx",
+      "accessCount": 5.625458432891023,
+      "lastAccessed": 1796473162358,
+      "type": "file"
+    },
+    {
+      "path": "src/app/admin/financeiro/page.tsx",
+      "accessCount": 3.6242429292688887,
+      "lastAccessed": 1796473207903,
+      "type": "file"
+    },
+    {
+      "path": "src/app/admin/configuracoes/page.tsx",
+      "accessCount": 1.6287671516091808,
+      "lastAccessed": 1796472928602,
+      "type": "file"
+    },
+    {
+      "path": "src/app/admin/auditoria/page.tsx",
+      "accessCount": 2.260567104940158,
+      "lastAccessed": 1796473007069,
+      "type": "file"
+    },
+    {
+      "path": "src/app/admin/inadimplencia/page.tsx",
+      "accessCount": 4.626441891611049,
+      "lastAccessed": 1796473135634,
+      "type": "file"
+    },
+    {
+      "path": "src/app/admin/relatorios/page.tsx",
+      "accessCount": 2.6265763526218056,
+      "lastAccessed": 1796473169570,
+      "type": "file"
+    },
+    {
+      "path": "src/app/admin/solicitacoes/page.tsx",
+      "accessCount": 2.2609732471078834,
+      "lastAccessed": 1796472993312,
+      "type": "file"
+    },
+    {
+      "path": "src/app/500/page.tsx",
+      "accessCount": 1.62377247330306,
+      "lastAccessed": 1796473993842,
+      "type": "file"
+    },
+    {
+      "path": "src/app/manutencao/page.tsx",
+      "accessCount": 1.6236894935502928,
+      "lastAccessed": 1796474020224,
+      "type": "file"
+    },
+    {
+      "path": "src/app/suspenso/page.tsx",
+      "accessCount": 1.623687552167409,
+      "lastAccessed": 1796474031881,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/projects/approve/route.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796415774730,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/billing/verify-pix/route.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796415786243,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/requests/create/route.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796415796342,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/auth/reset-password/route.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796415805933,
+      "type": "file"
+    },
+    {
+      "path": "supabase/migrations/20261204_client_requests_and_approvals.sql",
+      "accessCount": 1,
+      "lastAccessed": 1796415821661,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cliente/solicitacoes/page.tsx",
+      "accessCount": 2.9839544887566944,
+      "lastAccessed": 1796416876441,
+      "type": "file"
+    },
+    {
+      "path": "src/app/cliente/suporte/page.tsx",
+      "accessCount": 2.6390897214190714,
+      "lastAccessed": 1796472680618,
+      "type": "file"
+    },
+    {
+      "path": "src/app/admin/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796472460527,
+      "type": "file"
+    },
+    {
+      "path": "src",
+      "accessCount": 2.459754958866048,
+      "lastAccessed": 1796511917511,
+      "type": "directory"
+    },
+    {
+      "path": "src/lib/types.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796473078951,
+      "type": "file"
+    },
+    {
+      "path": "src/app/not-found.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796474011176,
+      "type": "file"
+    },
+    {
+      "path": "src/app/briefing/[orderId]/page.tsx",
+      "accessCount": 3.999831318234467,
+      "lastAccessed": 1796512046272,
+      "type": "file"
+    },
+    {
+      "path": "src/app/checkout/sucesso/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796512052707,
+      "type": "file"
+    },
+    {
+      "path": "src/app/tutorial/dominio-proprio/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796512052881,
+      "type": "file"
+    },
+    {
+      "path": "src/components/SiteChrome.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796512536055,
+      "type": "file"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "accessCount": 3.9997414574267225,
+      "lastAccessed": 1796512553340,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

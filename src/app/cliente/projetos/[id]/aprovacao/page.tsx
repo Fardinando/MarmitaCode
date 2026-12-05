@@ -27,7 +27,7 @@ export default async function Aprovacao({
   const project = data as SiteProject | null;
   if (!project) notFound();
 
-  const previewUrl = project.site_url ?? `https://previa.marmitacode.dev.br/mc-${String(project.id).slice(0, 8)}`;
+  const previewUrl = project.site_url ?? `https://marmitacode.dev.br/mc-${String(project.id).slice(0, 8)}`;
 
   return (
     <div className="flex flex-col gap-6">
