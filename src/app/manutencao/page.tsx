@@ -1,42 +1,39 @@
-import {
-  C,
-  PageShell,
-  Section,
-  Display,
-  BodyLg,
-  Icon,
-  PrimaryBtn,
-} from '@/components/ui';
+import { C, body, mono } from '@/components/ui';
 
 export const metadata = { title: 'Manutenção — MarmitaCode' };
 
 export default function Manutencao() {
   return (
-    <PageShell>
-      <Section>
-        <div className="max-w-2xl text-center mx-auto py-12">
-          <div
-            className="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center"
-            style={{ backgroundColor: C.warningContainer, color: C.warning }}
-          >
-            <Icon name="construction" style={{ fontSize: 44 }} />
-          </div>
-          <span
-            className="block text-[12px] font-semibold uppercase tracking-[0.2px] mb-2"
-            style={{ color: C.warning }}
-          >
-            Manutenção programada
-          </span>
-          <Display className="mb-4">Voltamos em instantes.</Display>
-          <BodyLg className="mb-8">
-            Estamos aplicando uma atualização rápida. Em poucos minutos tudo volta ao normal —
-            obrigado pela paciência.
-          </BodyLg>
-          <PrimaryBtn href="/" icon="refresh">
-            Tentar novamente
-          </PrimaryBtn>
+    <main
+      className="min-h-screen flex items-center justify-center px-4 py-12"
+      style={{ backgroundColor: C.surface }}
+    >
+      <section
+        className="max-w-xl w-full rounded-[16px] p-8 flex flex-col items-center text-center gap-4"
+        style={{ backgroundColor: C.inverseSurface, color: C.inverseOnSurface }}
+      >
+        <div
+          className="w-14 h-14 rounded-[12px] flex items-center justify-center"
+          style={{ backgroundColor: C.primary, color: C.onPrimary, ...mono, fontWeight: 700, fontSize: 18 }}
+        >
+          MC
         </div>
-      </Section>
-    </PageShell>
+        <span
+          className="px-3 py-1 rounded-full text-[12px] font-semibold"
+          style={{ backgroundColor: C.brandCaramel, color: C.onPrimaryContainer, ...body }}
+        >
+          Manutenção programada
+        </span>
+        <h1
+          className="text-[24px] leading-[30px]"
+          style={{ fontFamily: '"Alata", sans-serif' }}
+        >
+          Estamos preparando melhorias
+        </h1>
+        <p className="text-[14px]" style={{ color: 'rgba(245,246,248,0.7)', ...body }}>
+          A plataforma passa por uma atualização rápida e voltará ao ar em poucos minutos. Obrigado pela paciência.
+        </p>
+      </section>
+    </main>
   );
 }
