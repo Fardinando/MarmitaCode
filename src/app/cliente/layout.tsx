@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { getProfile } from '@/lib/auth';
 import { signOut } from '@/app/login/actions';
 import { C, body } from '@/components/ui';
+import { PageFade } from '@/components/PanelMotion';
 
 export const dynamic = 'force-dynamic';
 
@@ -179,7 +180,9 @@ export default async function ClienteLayout({ children }: { children: React.Reac
             </span>
           </div>
         </div>
-        <main className="flex-1 p-4 md:p-8 max-w-6xl w-full mx-auto">{children}</main>
+        <main className="flex-1 p-4 md:p-8 max-w-6xl w-full mx-auto">
+          <PageFade>{children}</PageFade>
+        </main>
       </div>
     </div>
   );

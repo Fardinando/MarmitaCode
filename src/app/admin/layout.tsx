@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { requireAdmin } from '@/lib/auth';
 import { signOut } from '@/app/login/actions';
 import { C, body } from '@/components/ui';
+import { PageFade } from '@/components/PanelMotion';
 
 export const dynamic = 'force-dynamic';
 
@@ -135,7 +136,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
       {/* Main */}
       <div className="flex-1 flex flex-col min-w-0 lg:ml-64">
-        <main className="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">{children}</main>
+        <main className="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
+          <PageFade>{children}</PageFade>
+        </main>
       </div>
     </div>
   );
