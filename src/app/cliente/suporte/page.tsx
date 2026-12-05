@@ -34,9 +34,9 @@ export default function Suporte() {
         />
         <Channel
           label="Instagram"
-          value="@marmitacode"
+          value="@marmitacode.dev"
           sub="Mensagens diretas e atualizações da plataforma"
-          href="https://instagram.com/marmitacode"
+          href="https://instagram.com/marmitacode.dev"
           external
         />
       </section>

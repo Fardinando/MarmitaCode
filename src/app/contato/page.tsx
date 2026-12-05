@@ -44,8 +44,8 @@ const CHANNELS: {
   {
     icon: 'alternate_email',
     title: 'Instagram',
-    value: '@marmitacode',
-    href: 'https://instagram.com/marmitacode',
+    value: '@marmitacode.dev',
+    href: 'https://instagram.com/marmitacode.dev',
     target: '_blank',
   },
 ];
