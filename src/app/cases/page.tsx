@@ -96,6 +96,7 @@ const CASES: Case[] = [
     ],
     stack: ['Next.js', 'Supabase Auth', 'Tailwind', 'Vercel'],
     accent: '#2DD4BF',
+    previewImage: '/cases/agoramed.webp',
     features: [
       { icon: 'medical_services', label: 'UX médica', desc: 'Pensada pro ambiente de plantão.' },
       { icon: 'group', label: 'Área do aluno', desc: 'Login seguro, cursos e progresso.' },

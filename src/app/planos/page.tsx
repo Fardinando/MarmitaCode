@@ -38,7 +38,7 @@ const PLANS = [
       'Publicação e domínio opcionais',
     ],
     highlight: false,
-    cta: { label: 'Ver templates', href: '/cases' },
+    cta: { label: 'Ver templates', href: '/templates' },
   },
   {
     key: 'intermediario',
