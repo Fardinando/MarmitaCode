@@ -539,6 +539,29 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize: true});
 
+  /* ---------- rolagem com inércia (mouse/trackpad): desacelera aos poucos ---------- */
+  if (matchMedia('(pointer:fine)').matches) {
+    let target = scrollY, cur = scrollY, raf = 0;
+    const maxY = () => document.documentElement.scrollHeight - innerHeight;
+    const step = () => {
+      cur += (target - cur) * .075;
+      if (Math.abs(target - cur) < .5) cur = target;
+      window.scrollTo(0, cur);
+      raf = cur !== target ? requestAnimationFrame(step) : 0;
+    };
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || e.defaultPrevented) return;
+      e.preventDefault();
+      const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      if (!raf) target = cur = scrollY;
+      target = Math.max(0, Math.min(maxY(), target + d));
+      if (!raf) raf = requestAnimationFrame(step);
+    }, {passive: false});
+    // teclado, barra de rolagem ou links: assume a posição real
+    addEventListener('scroll', () => { if (!raf) target = cur = scrollY; }, {passive: true});
+    addEventListener('keydown', () => { cancelAnimationFrame(raf); raf = 0; });
+  }
+
   const ext = $('#extCover'), door = $('#doorCover');
   const vw = () => innerWidth, vh = () => $('#intro').offsetHeight;
   function layoutCover(el, R) {
@@ -569,7 +592,7 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
     defaults: {ease: 'none'},
     scrollTrigger: {
       trigger: '#intro', start: 'top top', end: () => '+=' + vh() * 4.5,
-      pin: true, scrub: 1.1, invalidateOnRefresh: true, anticipatePin: 1,
+      pin: true, scrub: 1.6, invalidateOnRefresh: true, anticipatePin: 1,
       onUpdate: self => setStep(self.progress)
     }
   });
