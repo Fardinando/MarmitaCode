@@ -120,25 +120,16 @@ img,svg{display:block}
 .shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 25%,transparent 50%,rgba(0,0,0,.8) 100%)}
 .cap-door,.cap-in,.cap-dev{left:clamp(16px,5vw,64px);bottom:clamp(36px,8vh,80px);max-width:min(560px,calc(100vw - 32px))}
 .cap-door .kicker,.cap-in .kicker,.cap-dev .kicker{margin-bottom:12px}
-.cap-door .b{position:absolute;left:0;bottom:0;opacity:0}
+.cap-door .b{position:absolute;left:0;bottom:0;opacity:0;width:max-content;max-width:min(560px,calc(100vw - 32px))}
+.cap-door .b .sun{margin:8px 0 16px;font-size:15px;color:var(--text)}
 @media (max-width:767px){.cap-door,.cap-in,.cap-dev{bottom:28px;max-width:calc(100vw - 96px)}.cap h2{font-size:23px}.cap h2 br{display:none}}
 
 /* interior (foto) */
-.in-dim{position:absolute;inset:0;background:#0d0c0b;opacity:0}
-.cover > .wall-clock{position:absolute;left:82.6%;top:40.5%;width:7.8%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
 
 /* relógio */
-.layer-clock{background:radial-gradient(ellipse at 30% 50%,#1d1a16,#0A0A0A 70%);display:flex;align-items:center;justify-content:center;gap:clamp(24px,6vw,96px);padding:90px 24px 40px}
-.big-clock{width:min(42vw,62vh);height:auto;flex:none;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
-.hours{max-width:460px;color:var(--text)}
-.hours .kicker{margin-bottom:16px}
-.hours h2{font:500 clamp(28px,3.6vw,46px)/1.1 var(--serif);color:var(--cream);text-transform:uppercase;margin-bottom:8px}
-.hours .sun{font-size:17px;margin-bottom:22px}
 .status{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);background:var(--bg2);font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
 .status i{width:8px;height:8px;border-radius:50%;background:#7a7a7a}
 .status.open i{background:#6fcf8e;box-shadow:0 0 10px #6fcf8e}
-.hours .tz{display:block;margin-top:12px;font-size:13px;opacity:.7}
-@media (max-width:767px){.layer-clock{flex-direction:column;text-align:center;gap:22px;padding-top:80px}.big-clock{width:min(62vw,34vh)}.hours .sun{margin-bottom:16px}}
 
 /* aparelho */
 .layer-dev{background:#0a0a0a}
@@ -308,7 +299,7 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
     <div class="flash"></div>
     <div class="cap cap-door">
       <div class="a"><p class="kicker">Chegou</p><h2>A porta é essa.</h2></div>
-      <div class="b"><p class="kicker">Seg a sáb · 9h às 20h</p><h2>Aberto. <br>Pode entrar.</h2></div>
+      <div class="b"><p class="kicker">Horário de funcionamento</p><h2>Seg a sáb, <br>9h às 20h</h2><p class="sun">Domingo: fechado · horário de João Pessoa</p><span class="status" role="status"><i></i><span class="status-txt">Verificando…</span></span></div>
     </div>
   </div>
 
@@ -316,39 +307,11 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
   <div class="layer layer-in" aria-hidden="true">
     <div class="cover" id="inCover">
       <img src="/MCbraww/assets/loja-interior.webp" alt="">
-      <div class="in-dim"></div>
-      <svg class="wall-clock" viewBox="0 0 400 400"></svg>
     </div>
     <div class="shade shade-in"></div>
-    <div class="cap cap-in">
-      <p class="kicker">Lá dentro</p>
-      <h2>Um espaço pensado <br>para a sua imagem.</h2>
-    </div>
   </div>
 
-  <!-- 4. relógio + horário -->
-  <div class="layer layer-clock">
-    <svg class="big-clock" viewBox="0 0 400 400" aria-hidden="true">
-      <circle cx="200" cy="200" r="186" fill="#0d0d0d" stroke="#C8A96A" stroke-width="10"/>
-      <circle cx="200" cy="200" r="168" fill="none" stroke="#262626" stroke-width="1.5"/>
-      <g class="ticks" data-cx="200" data-cy="200" data-r="160" data-len="20" data-len2="8" stroke="#EDE3CF"></g>
-      <text x="200" y="138" text-anchor="middle" font-family="Cinzel, serif" font-size="22" font-weight="600" fill="#EDE3CF" letter-spacing="4">BRAWW</text>
-      <text x="200" y="282" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="600" fill="#C8A96A" letter-spacing="4">JOÃO PESSOA · PB</text>
-      <line class="hand-h" x1="200" y1="200" x2="200" y2="108" stroke="#EDE3CF" stroke-width="10" stroke-linecap="round" style="transform-origin:200px 200px"/>
-      <line class="hand-m" x1="200" y1="200" x2="200" y2="62" stroke="#EDE3CF" stroke-width="6" stroke-linecap="round" style="transform-origin:200px 200px"/>
-      <line class="hand-s" x1="200" y1="226" x2="200" y2="50" stroke="#C8A96A" stroke-width="2" style="transform-origin:200px 200px"/>
-      <circle cx="200" cy="200" r="9" fill="#C8A96A"/>
-    </svg>
-    <div class="hours">
-      <p class="kicker">Horário de funcionamento</p>
-      <h2>Seg a sáb <br>9h às 20h</h2>
-      <p class="sun">Domingo: fechado</p>
-      <span class="status" role="status"><i></i><span class="status-txt">Verificando…</span></span>
-      <span class="tz">Horário de João Pessoa</span>
-    </div>
-  </div>
-
-  <!-- 5. computador / celular -->
+  <!-- 4. computador / celular -->
   <div class="layer layer-dev" aria-hidden="true">
     <img class="dev-bg" src="/MCbraww/assets/loja-interior.webp" alt="">
     <div class="device">
@@ -361,7 +324,7 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
     </div>
   </div>
 
-  <!-- 6. hero -->
+  <!-- 5. hero -->
   <div class="layer layer-hero">
     <div class="hero" id="heroContent">
       <img class="logo-xl" src="/MCbraww/assets/logo-braww.webp" width="1000" height="354" alt="Braww Barbearia e Visagismo">
@@ -377,8 +340,7 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
 
   <nav class="steps" aria-label="Etapas da apresentação">
     <button data-p="0"><span>Endereço</span><i></i></button>
-    <button data-p="0.22"><span>Entrada</span><i></i></button>
-    <button data-p="0.7"><span>Horário</span><i></i></button>
+    <button data-p="0.5"><span>Horário</span><i></i></button>
     <button data-p="1"><span>Agende</span><i></i></button>
   </nav>
   <button class="skip" type="button">Pular intro</button>
@@ -571,7 +533,6 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
     }
   });
 
-  $('.wall-clock').innerHTML = $('.big-clock').innerHTML;
   const fmt = new Intl.DateTimeFormat('en-US', {timeZone: 'America/Fortaleza', weekday: 'short', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23'});
   const DAYS = {Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6};
   function now() {
@@ -647,26 +608,18 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
   gsap.set([ext, door, inn], {transformOrigin: '0 0'});
 
   const steps = $$('.steps button');
-  const setStep = pr => { const i = pr < .21 ? 0 : pr < .69 ? 1 : pr < .78 ? 2 : 3; steps.forEach((b, k) => b.classList.toggle('on', k === i)); };
+  const setStep = pr => { const i = pr < .27 ? 0 : pr < .7 ? 1 : 2; steps.forEach((b, k) => b.classList.toggle('on', k === i)); };
   setStep(0);
 
   const tl = gsap.timeline({
     defaults: {ease: 'none'},
     scrollTrigger: {
-      trigger: '#intro', start: 'top top', end: () => '+=' + vh() * 11,
+      trigger: '#intro', start: 'top top', end: () => '+=' + vh() * 7.5,
       pin: true, scrub: 1.1, invalidateOnRefresh: true, anticipatePin: 1,
       onUpdate: self => setStep(self.progress)
     }
   });
 
-  // relógio da parede posicionado exatamente sobre o relógio grande
-  function clockMatch() {
-    const w = inn.offsetWidth, h = inn.offsetHeight, L = inn.offsetLeft, T = inn.offsetTop;
-    const lr = $('.layer-clock').getBoundingClientRect(), br = $('.big-clock').getBoundingClientRect();
-    const B = br.width, bx = br.left - lr.left + B / 2, by = br.top - lr.top + br.height / 2;
-    const sc = B / (.078 * w);
-    return {x: bx - L - .826 * w * sc, y: by - T - .405 * h * sc, scale: sc};
-  }
   const inPx = () => isMobile() ? .62 : .5;
 
   // 1. prédio: endereço, depois a câmera avança até a loja
@@ -686,32 +639,26 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
     .to('.sign-card', {rotateY: 180, duration: .7, ease: 'power1.inOut'}, 5.1)
     .to('.cap-door .a', {autoAlpha: 0, y: -20, duration: .3}, 5.15)
     .fromTo('.cap-door .b', {autoAlpha: 0, y: 24}, {autoAlpha: 1, y: 0, duration: .35}, 5.35)
-    .to(['.cap-door', '.layer-door .shade'], {autoAlpha: 0, duration: .35}, 6.0)
-    .to(door, {...at(door, .739, .74, 6), duration: .95, ease: 'power1.in'}, 6.0)
-    .to('.flash', {opacity: .55, duration: .4, ease: 'sine.in'}, 6.45)
-  // 3. interior: entra por cima do clarão, continua avançando
-    .fromTo('.layer-in', {autoAlpha: 0}, {autoAlpha: 1, duration: .5, ease: 'sine.inOut'}, 6.6)
-    .set('.layer-door', {autoAlpha: 0}, 7.15)
-    .fromTo(inn, at(inn, inPx, .45, 1), {...at(inn, inPx, .45, 1.12), duration: 1.5}, 6.6)
-    .fromTo('.cap-in', {autoAlpha: 0, y: 24}, {autoAlpha: 1, y: 0, duration: .4}, 7.2)
-    .to(['.cap-in', '.shade-in'], {autoAlpha: 0, duration: .3}, 8.1)
-    .to(inn, {x: () => clockMatch().x, y: () => clockMatch().y, scale: () => clockMatch().scale, duration: 1.15, ease: 'power1.inOut'}, 8.1)
-    .to('.in-dim', {opacity: 1, duration: .65, ease: 'sine.inOut'}, 8.5)
-  // 4. relógio: o da parede vira o grande, sem corte
-    .fromTo('.layer-clock', {autoAlpha: 0}, {autoAlpha: 1, duration: .25}, 9.15)
-    .set('.layer-in', {autoAlpha: 0}, 9.4)
-    .fromTo('.hours > *', {autoAlpha: 0, y: 24}, {autoAlpha: 1, y: 0, duration: .35, stagger: .1}, 9.3)
-  // 5. a câmera desce do relógio para o computador/celular
-    .to('.layer-clock', {y: () => -vh(), duration: 1, ease: 'sine.inOut'}, 10.3)
-    .fromTo('.layer-dev', {autoAlpha: 1, y: () => vh()}, {autoAlpha: 1, y: 0, duration: 1, ease: 'sine.inOut', immediateRender: false}, 10.3)
-    .fromTo('.cap-dev', {autoAlpha: 0, y: 24}, {autoAlpha: 1, y: 0, duration: .35}, 10.95)
-    .to('.cap-dev', {autoAlpha: 0, duration: .3}, 11.55)
-    .to('.device', {scale: 1 / .56, y: () => vh() * .04, duration: 1.15, ease: 'power1.inOut'}, 11.55)
-    .to('.dev-bg', {autoAlpha: 0, duration: .7}, 11.9)
-  // 6. a tela vira o site (conteúdo idêntico, troca invisível)
-    .set('.layer-hero', {autoAlpha: 1}, 12.7)
-    .set('.layer-dev', {autoAlpha: 0}, 12.72)
-    .to({}, {duration: .4}, 12.72);
+    .fromTo('.cap-door .b > *', {autoAlpha: 0, y: 14}, {autoAlpha: 1, y: 0, duration: .3, stagger: .08}, 5.4)
+  // pausa curta para ler o horário, depois atravessa a porta
+    .to(['.cap-door', '.layer-door .shade'], {autoAlpha: 0, duration: .35}, 6.4)
+    .to(door, {...at(door, .739, .74, 6), duration: .95, ease: 'power1.in'}, 6.4)
+    .to('.flash', {opacity: .55, duration: .4, ease: 'sine.in'}, 6.85)
+  // 3. interior e, sem corte, o aparelho surge desfocando o fundo
+    .fromTo('.layer-in', {autoAlpha: 0}, {autoAlpha: 1, duration: .5, ease: 'sine.inOut'}, 7.0)
+    .set('.layer-door', {autoAlpha: 0}, 7.55)
+    .fromTo(inn, at(inn, inPx, .45, 1), {...at(inn, inPx, .45, 1.15), duration: 1.5}, 7.0)
+    .fromTo('.layer-dev', {autoAlpha: 0}, {autoAlpha: 1, duration: .6, ease: 'sine.inOut'}, 7.8)
+    .fromTo('.device', {scale: .9, y: () => vh() * .05}, {scale: 1, y: 0, duration: .8, ease: 'power2.out'}, 7.8)
+    .set('.layer-in', {autoAlpha: 0}, 8.5)
+    .fromTo('.cap-dev', {autoAlpha: 0, y: 24}, {autoAlpha: 1, y: 0, duration: .35}, 8.1)
+    .to('.cap-dev', {autoAlpha: 0, duration: .3}, 8.75)
+    .to('.device', {scale: 1 / .56, y: () => vh() * .04, duration: 1.15, ease: 'power1.inOut'}, 8.75)
+    .to('.dev-bg', {autoAlpha: 0, duration: .7}, 9.1)
+  // 4. a tela vira o site (conteúdo idêntico, troca invisível)
+    .set('.layer-hero', {autoAlpha: 1}, 9.9)
+    .set('.layer-dev', {autoAlpha: 0}, 9.92)
+    .to({}, {duration: .3}, 9.92);
 
   const st = tl.scrollTrigger;
   steps.forEach(b => b.addEventListener('click', () => {
@@ -719,7 +666,7 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
     window.scrollTo({top: y, behavior: 'auto'});
   }));
   $('.skip').addEventListener('click', () => window.scrollTo({top: st.end + 2, behavior: 'auto'}));
-  tl.to('.skip', {autoAlpha: 0, duration: .3}, 12.3).to('.steps', {autoAlpha: 0, duration: .3}, 12.4);
+  tl.to('.skip', {autoAlpha: 0, duration: .3}, 9.5).to('.steps', {autoAlpha: 0, duration: .3}, 9.6);
 })();
 </script>
 </body>
