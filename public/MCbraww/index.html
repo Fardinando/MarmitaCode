@@ -106,7 +106,7 @@ img,svg{display:block}
 @media (max-width:767px){.hint{display:none}.addr{bottom:70px}}
 
 /* porta (foto da loja) */
-.layer-door,.layer-in{background:#000}
+.layer-door{background:#000}
 .cover > img{object-fit:cover}
 .sign{position:absolute;left:73.9%;top:59%;width:10.5%;transform:translateX(-50%);perspective:900px;container-type:inline-size;z-index:2}
 .sign .cord{display:block;width:60%;height:auto;margin:0 auto -1px}
@@ -131,20 +131,6 @@ img,svg{display:block}
 .status i{width:8px;height:8px;border-radius:50%;background:#7a7a7a}
 .status.open i{background:#6fcf8e;box-shadow:0 0 10px #6fcf8e}
 
-/* aparelho */
-.layer-dev{background:#0a0a0a}
-.dev-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(12px) brightness(.32) saturate(1.1);transform:scale(1.12)}
-.device{position:absolute;inset:0;transform-origin:50% 46%}
-.screen{position:absolute;left:22%;top:18%;width:56%;height:56%;overflow:hidden;background:var(--bg);border-radius:10px;box-shadow:0 0 0 14px #0b0b0b,0 0 0 15px #3c3c3c,0 40px 80px rgba(0,0,0,.7)}
-.screen-inner{display:flex;width:calc(100% / .56);height:calc(100% / .56);transform:scale(.56);transform-origin:0 0;pointer-events:none}
-.lap-base{position:absolute;left:15%;width:70%;top:calc(74% + 15px);height:2.4%;border-radius:0 0 18px 18px;background:linear-gradient(#d4d4d4,#7d7d7d);box-shadow:0 20px 40px rgba(0,0,0,.6)}
-.lap-base::before{content:"";position:absolute;left:50%;top:0;width:12%;height:40%;transform:translateX(-50%);background:#9a9a9a;border-radius:0 0 8px 8px}
-@media (max-width:767px){
-  .screen{border-radius:26px;box-shadow:0 0 0 10px #0b0b0b,0 0 0 11px #444,0 40px 80px rgba(0,0,0,.7)}
-  .screen::after{content:"";position:absolute;left:50%;top:10px;width:28%;height:20px;transform:translateX(-50%);background:#0b0b0b;border-radius:12px;z-index:2}
-  .lap-base{display:none}
-}
-.cap-dev{z-index:6}
 
 /* hero final */
 .layer-hero{display:flex}
@@ -303,28 +289,7 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
     </div>
   </div>
 
-  <!-- 3. interior -->
-  <div class="layer layer-in" aria-hidden="true">
-    <div class="cover" id="inCover">
-      <img src="/MCbraww/assets/loja-interior.webp" alt="">
-    </div>
-    <div class="shade shade-in"></div>
-  </div>
-
-  <!-- 4. computador / celular -->
-  <div class="layer layer-dev" aria-hidden="true">
-    <img class="dev-bg" src="/MCbraww/assets/loja-interior.webp" alt="">
-    <div class="device">
-      <div class="screen"><div class="screen-inner" inert></div></div>
-      <div class="lap-base"></div>
-    </div>
-    <div class="cap cap-dev">
-      <p class="kicker">Último passo</p>
-      <h2>Do seu <span class="dev-word">computador</span> <br>para a cadeira.</h2>
-    </div>
-  </div>
-
-  <!-- 5. hero -->
+  <!-- 3. site -->
   <div class="layer layer-hero">
     <div class="hero" id="heroContent">
       <img class="logo-xl" src="/MCbraww/assets/logo-braww.webp" width="1000" height="354" alt="Braww Barbearia e Visagismo">
@@ -340,7 +305,7 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
 
   <nav class="steps" aria-label="Etapas da apresentação">
     <button data-p="0"><span>Endereço</span><i></i></button>
-    <button data-p="0.5"><span>Horário</span><i></i></button>
+    <button data-p="0.74"><span>Horário</span><i></i></button>
     <button data-p="1"><span>Agende</span><i></i></button>
   </nav>
   <button class="skip" type="button">Pular intro</button>
@@ -563,18 +528,7 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
   }
   tick(); setInterval(tick, 1000);
 
-  /* ---------- clone do hero dentro da tela do aparelho ---------- */
-  const clone = $('#heroContent').cloneNode(true);
-  clone.removeAttribute('id');
-  const h1 = clone.querySelector('h1'), p = document.createElement('p');
-  p.textContent = h1.textContent;
-  p.setAttribute('style', 'font:500 clamp(28px,4.4vw,54px)/1.08 var(--serif);text-transform:uppercase;color:var(--cream);max-width:15ch;margin:0 auto 18px;letter-spacing:.02em');
-  h1.replaceWith(p);
-  clone.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
-  $('.screen-inner').appendChild(clone);
-
   const isMobile = () => innerWidth < 768;
-  $('.dev-word').textContent = isMobile() ? 'celular' : 'computador';
 
   /* ---------- animação ---------- */
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -585,13 +539,13 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize: true});
 
-  const ext = $('#extCover'), door = $('#doorCover'), inn = $('#inCover');
+  const ext = $('#extCover'), door = $('#doorCover');
   const vw = () => innerWidth, vh = () => $('#intro').offsetHeight;
   function layoutCover(el, R) {
     const w = Math.max(vw(), vh() * R), h = Math.max(vh(), vw() / R);
     Object.assign(el.style, {width: w + 'px', height: h + 'px', left: (vw() - w) / 2 + 'px', top: (vh() - h) / 2 + 'px'});
   }
-  function layout() { layoutCover(ext, 1712 / 1264); layoutCover(door, 1080 / 1564); layoutCover(inn, 1344 / 1728); $('.dev-word').textContent = isMobile() ? 'celular' : 'computador'; }
+  function layout() { layoutCover(ext, 1712 / 1264); layoutCover(door, 1080 / 1564); }
   layout();
   ScrollTrigger.addEventListener('refreshInit', layout);
 
@@ -605,22 +559,21 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
   }
   const val = v => typeof v === 'function' ? v() : v;
   const at = (el, px, py, s) => ({x: () => focus(el, val(px), py, s).x, y: () => focus(el, val(px), py, s).y, scale: s});
-  gsap.set([ext, door, inn], {transformOrigin: '0 0'});
+  gsap.set([ext, door], {transformOrigin: '0 0'});
 
   const steps = $$('.steps button');
-  const setStep = pr => { const i = pr < .27 ? 0 : pr < .7 ? 1 : 2; steps.forEach((b, k) => b.classList.toggle('on', k === i)); };
+  const setStep = pr => { const i = pr < .36 ? 0 : pr < .86 ? 1 : 2; steps.forEach((b, k) => b.classList.toggle('on', k === i)); };
   setStep(0);
 
   const tl = gsap.timeline({
     defaults: {ease: 'none'},
     scrollTrigger: {
-      trigger: '#intro', start: 'top top', end: () => '+=' + vh() * 7.5,
+      trigger: '#intro', start: 'top top', end: () => '+=' + vh() * 4.5,
       pin: true, scrub: 1.1, invalidateOnRefresh: true, anticipatePin: 1,
       onUpdate: self => setStep(self.progress)
     }
   });
 
-  const inPx = () => isMobile() ? .62 : .5;
 
   // 1. prédio: endereço, depois a câmera avança até a loja
   tl.to('.hint', {autoAlpha: 0, duration: .4}, 0)
@@ -643,22 +596,12 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
   // pausa curta para ler o horário, depois atravessa a porta
     .to(['.cap-door', '.layer-door .shade'], {autoAlpha: 0, duration: .35}, 6.4)
     .to(door, {...at(door, .739, .74, 6), duration: .95, ease: 'power1.in'}, 6.4)
-    .to('.flash', {opacity: .55, duration: .4, ease: 'sine.in'}, 6.85)
-  // 3. interior e, sem corte, o aparelho surge desfocando o fundo
-    .fromTo('.layer-in', {autoAlpha: 0}, {autoAlpha: 1, duration: .5, ease: 'sine.inOut'}, 7.0)
+    .to('.flash', {opacity: .9, duration: .4, ease: 'sine.in'}, 6.85)
+  // 3. do outro lado da porta já está o site
+    .fromTo('.layer-hero', {autoAlpha: 0}, {autoAlpha: 1, duration: .45, ease: 'sine.inOut'}, 7.05)
+    .fromTo('#heroContent', {scale: 1.06}, {scale: 1, duration: .6, ease: 'power2.out'}, 7.05)
     .set('.layer-door', {autoAlpha: 0}, 7.55)
-    .fromTo(inn, at(inn, inPx, .45, 1), {...at(inn, inPx, .45, 1.15), duration: 1.5}, 7.0)
-    .fromTo('.layer-dev', {autoAlpha: 0}, {autoAlpha: 1, duration: .6, ease: 'sine.inOut'}, 7.8)
-    .fromTo('.device', {scale: .9, y: () => vh() * .05}, {scale: 1, y: 0, duration: .8, ease: 'power2.out'}, 7.8)
-    .set('.layer-in', {autoAlpha: 0}, 8.5)
-    .fromTo('.cap-dev', {autoAlpha: 0, y: 24}, {autoAlpha: 1, y: 0, duration: .35}, 8.1)
-    .to('.cap-dev', {autoAlpha: 0, duration: .3}, 8.75)
-    .to('.device', {scale: 1 / .56, y: () => vh() * .04, duration: 1.15, ease: 'power1.inOut'}, 8.75)
-    .to('.dev-bg', {autoAlpha: 0, duration: .7}, 9.1)
-  // 4. a tela vira o site (conteúdo idêntico, troca invisível)
-    .set('.layer-hero', {autoAlpha: 1}, 9.9)
-    .set('.layer-dev', {autoAlpha: 0}, 9.92)
-    .to({}, {duration: .3}, 9.92);
+    .to({}, {duration: .15}, 7.55);
 
   const st = tl.scrollTrigger;
   steps.forEach(b => b.addEventListener('click', () => {
@@ -666,7 +609,7 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,80px) 40px;c
     window.scrollTo({top: y, behavior: 'auto'});
   }));
   $('.skip').addEventListener('click', () => window.scrollTo({top: st.end + 2, behavior: 'auto'}));
-  tl.to('.skip', {autoAlpha: 0, duration: .3}, 9.5).to('.steps', {autoAlpha: 0, duration: .3}, 9.6);
+  tl.to('.skip', {autoAlpha: 0, duration: .3}, 6.9).to('.steps', {autoAlpha: 0, duration: .3}, 7.0);
 })();
 </script>
 </body>
